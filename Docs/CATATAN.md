@@ -21,7 +21,7 @@ Bentuk asal kampus dan tokoh dari three.js, lalu diolah Blender.
   `GedungF,-12,-33,0,-33,-27.5,43,30,57,13,-43,-8` | `SamanthaKrida,170,79,0,140,86,205,150,24,12,171,112` | `RumahLayanan,125,54.9,90,133.4,40,160,70,14,3,164,54.7`
   `Susun.Setel` mengisi nama, ikon, dan layar untuk versi Windows.
 - `Assets/_RWB/Kode/Robot.cs`: robot penguji, tidak ikut di versi akhir. Di Editor (mode Play): `RWB.Robot.Main(0,4)`; `Robot.Potret="q_"` memotret tiap interaksi ke `Screenshots/`.
-  Di versi uji Windows: `Build/Uji/RWB.exe -uji 0,4,1,1` (misi awal, misi akhir, skala waktu, mutu 0-2). Hasil dan kelancarannya ditulis ke `uji.txt` di folder data game.
+  Di versi uji Windows: `Build/Uji/RWB.exe -uji 0,4,1,1` (misi awal, misi akhir, skala waktu, mutu 0-2). Hasil dan kelancarannya ditulis ke `uji.txt` di folder data game. Nilai kelima memilih mini-game, misalnya `5,5,4,1,jalan!+ramp`. Tanda `!` berarti robot menjawab keliru dulu, dan `!` saja berlaku untuk semuanya.
   `RWB.exe -tekan` menguji papan ketik dan mouse dari menu sampai bermain (`tekan.txt`), `RWB.exe -ukur` mencari bagian gambar yang berat (`ukur.txt`).
 - `Kode/Beranda.cs` latar menu (kamera menyorot tujuh tempat, tokohnya bisa disapa), `Kode/Menu.cs` isi menu, `Kode/Logo.cs` logo dan animasi pembuka, `Kode/Pembuka.cs` film cerita (satu metode per adegan), `Kode/GarisRute.cs` garis menyala.
 - Bentuk tampilan digambar `Kode/Rupa.cs` (stiker, kertas, buku, blok, sobek, pita, papan, layar, dan lainnya) dan dipilih dari `Gaya.uss` lewat `--rupa`. Jangan memakai kotak polos kecuali di kelas `.kontras`, yang memang sengaja polos (`--rupa:"kosong"`).
@@ -35,6 +35,8 @@ Bentuk asal kampus dan tokoh dari three.js, lalu diolah Blender.
 - `Kode/Aturan/Lab.cs` (nilai mini-game, dites) dan `Kode/Lab/*`: ACCESS LAB. `DataMini` = data tiap mini-game, `MiniGame` = kerangka bersama, `PanelLab` = panel dan Buku Saku, `DataMateri` = catatan pengetahuan beserta sumber dan tautannya, 14 berkas sisanya = isi tiap mini-game, `RuangLab` = misi nomor 5. Percakapan di `naskah/lab.txt`.
   Level peragaan Sign It! baru muncul bila enam video ada di `Assets/StreamingAssets/isyarat/`: `gempabumi`, `evakuasi`, `jalurevakuasi`, `titikkumpul`, `peringatandini`, `tassiaga` (.mp4). Rekam bersama penutur Tuli atau minta izin Pusbisindo; jangan memakai isyarat karangan. Sebelum ada videonya, pemain diarahkan ke Glosarium Digital Pusbisindo.
   Mini-game baru harus punya sedikitnya tiga catatan di `DataMateri` dengan sumber yang bisa dibuka.
+  Semua pilihan, juga yang keliru, harus terlihat akibatnya di ruang 3D. Di `MiniGame`: `Coba(benda)` memasang benda sementara, `Peran(...)` menjalankan adegannya, dan `pulih` mengembalikan ruangan sebelum pilihan berikutnya. `Listrik(nyala)` memadamkan ruang, `Tulisi(kartu, teks)` menulis di kartu papan, dan `Panggung` mengatur lampu sorot stasiun.
+  Umpan balik untuk pemain: `Ingat(...)` mencatat satu keputusan untuk kilas balik, `Aturan/Kesan.cs` memilih kata tuan rumah (dites), dan `Lab/Kesan.cs` menggambar sulur, taburan, serta foto sebelum dan sesudah. `PanelLab.Basi()` menandai umpan balik lama sebagai "Percobaan tadi" saat jawabannya diubah.
 - `Medan.Daftar` mengembalikan semua hambatan seseorang di satu ruas; `Medan.Terbantu` menyebut siapa yang tertolong oleh satu perbaikan. Panel rencana dan pendapat tim memakai keduanya. `Medan.Nilai` memberi status ruas (Layak, Informasi, Pendamping, TidakLayak) untuk satu orang pada satu langkah; `Misi3.HitungUlang` mencari ulang rutenya saat fase berganti, perbaikan selesai, atau ada orang yang baru setuju.
 - `Kode/Pembaca.cs` pengumuman untuk pembaca layar, masih uji coba.
 - Teks 150% dan 200% memakai kelas `lega` di `Gaya.uss`. Label bawaan Unity punya padding sendiri, jadi baris rapat harus menghapusnya lewat `.lega ... Label`.
@@ -58,7 +60,7 @@ Bentuk asal kampus dan tokoh dari three.js, lalu diolah Blender.
 - `PenyebarSalinan` mencicil pengurutan pohon 85 petak per gambar. Petak yang terlihat disatukan per jenis dan rincian, jadi satu jenis benda = paling banyak beberapa panggilan gambar.
 - Putih mata ditandai uv.x = -1 oleh `ImporRWB.PutihMata` dan dimundurkan 4 mm oleh `KeLayar` di `RWBInti.hlsl`. Tanpa itu iris bisa hilang di balik bola mata.
 - `RWB.exe -ukur` mengukur kelancaran, `-tekan` menguji tombol, `-uji` menjalankan robot. Jalankan satu per satu, karena `-uji` dan `-tekan` berebut kendali.
-- Robot versi uji mencatat baris `SENDAT` untuk setiap gambar di atas 45 ms. `RWB.exe -uji 0,1,1,1 -profil` menyimpan `profil.raw` di folder data game, bisa dibuka di jendela Profiler.
+- Robot versi uji mencatat baris `SENDAT` untuk setiap gambar di atas 45 ms. `RWB.exe -uji 0,1,1,1 -profil` menyimpan `profil.raw` di folder data game, bisa dibuka di jendela Profiler atau diringkas dengan `Profil.Baca "berkas,45"` (AgentScripts/Profil.cs). Jenis huruf baru di `Gaya.uss` harus ikut disiapkan di `Antarmuka.SiapkanHuruf`, kalau tidak setiap huruf barunya menahan layar 60-80 ms.
 - Uji `-tekan` perlu jendela yang aktif. Kalau dijalankan dari skrip, dua cek menu pertama gagal karena Windows tidak memberi fokus.
 
 ## Harus dicek manusia

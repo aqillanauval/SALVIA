@@ -37,7 +37,7 @@ Label{padding:0;margin:0;}
 .tanda.awas .isi{--isi:rgb(255,212,94);--isi2:rgb(255,176,56);--tepi:rgb(44,20,62);color:rgb(44,20,62);}
 .tanda.tujuan2 .isi{--isi:rgb(255,166,84);--isi2:rgb(255,136,46);color:rgb(44,16,30);font-size:20px;}
 .tanda.tujuan2 Label{color:rgb(44,16,30);-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/Inter-ExtraBold.ttf");}
-.tanda.ucapan .isi{--rupa:"balon";--isi:rgb(255,255,255);--isi2:rgb(238,228,250);--tepi:rgb(44,20,62);--tebal:2.5;--sudut:20;color:var(--tinta);max-width:380px;padding:10px 20px 12px 20px;margin-bottom:26px;font-size:20px;}
+.tanda.ucapan .isi{--rupa:"ucapan";--isi:rgb(255,255,255);--isi2:rgb(238,228,250);--tepi:rgb(44,20,62);--tebal:2.5;--sudut:20;color:var(--tinta);max-width:380px;padding:10px 20px 12px 20px;margin-bottom:26px;font-size:20px;}
 .tanda.ucapan Label{white-space:normal;color:var(--tinta);}
 /* sikap saat gempa: tiga stiker besar yang ditekan berurutan */
 .sikap{position:absolute;left:0;right:0;bottom:64px;flex-direction:row;justify-content:center;align-items:flex-end;}
@@ -217,7 +217,7 @@ Button{transition-property:color,translate,scale,rotate,opacity;transition-durat
 /* ---- ACCESS LAB: buku kerja di sisi kanan, stasiun 3D terlihat di kiri */
 .lab{--rupa:"buku";--isi:var(--kertas);--isi2:var(--kertas2);--gores:rgba(124,84,214,.06);--sudut:26;--redup:rgb(92,70,112);--teal2:rgb(10,100,94);color:var(--tinta);position:absolute;right:26px;top:22px;bottom:34px;width:45%;min-width:640px;padding:24px 34px 18px 86px;}
 .lab .baris{align-items:center;}
-.lab .wajah{width:78px;height:78px;border-radius:39px;border-width:5px;border-color:rgb(150,104,236);margin-right:16px;}
+.lab .wajah{flex-shrink:0;width:78px;height:78px;border-radius:39px;border-width:5px;border-color:rgb(150,104,236);margin-right:16px;}
 .lab .judullab{font-size:33px;color:rgb(104,62,188);-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/EricaOne-Regular.ttf");}
 .labkaki{margin-top:8px;}
 .labtitik{--rupa:"simpul";--isi:rgb(255,255,255);--dasar:rgb(150,122,190);--gores:rgb(178,152,216);width:18px;height:18px;margin:5px 15px 5px 4px;}
@@ -227,6 +227,52 @@ Button{transition-property:color,translate,scale,rotate,opacity;transition-durat
 .umpan{--rupa:"balon";--sudut:22;--tebal:3;flex-shrink:0;flex-direction:row;align-items:center;padding:15px 20px;margin:26px 2px 8px 2px;color:var(--tinta);}
 .umpan.ya{--isi:rgb(206,246,222);--isi2:rgb(168,232,196);--tepi:rgb(16,110,74);}
 .umpan.belum{--isi:rgb(255,240,196);--isi2:rgb(255,220,140);--tepi:rgb(190,104,10);}
+.umpan.belum.basi{--isi:rgb(247,243,252);--isi2:rgb(238,231,248);--tepi:rgb(150,132,180);}
+.umpan.belum.basi .kepalaumpan{color:rgb(92,74,124);}
+.umpan0{opacity:0;translate:0 34px;scale:.9 .9;}
+.umpan.gerak{transition-duration:.18s,.42s,.42s,.42s;}
+.umpan .wajah,.lab .umpan .wajah{width:66px;height:66px;border-radius:33px;border-width:4px;margin-right:16px;flex-shrink:0;}
+.isiumpan{flex-grow:1;flex-shrink:1;}
+.kepalaumpan{font-size:25px;color:rgb(104,62,188);-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/EricaOne-Regular.ttf");}
+.umpan.ya .kepalaumpan{color:rgb(10,92,62);}
+.umpan.belum .kepalaumpan{color:rgb(150,70,0);}
+/* tangkai salvia: tumbuh satu bunga atau daun untuk tiap keputusan */
+.tangkai{width:270px;height:74px;flex-shrink:1;margin-left:10px;}
+.lega .tangkai{width:150px;height:52px;}
+.tangkaibesar{height:118px;margin:2px 0 6px 0;}
+.unity-button.simpuljejak{--rupa:"kosong";position:absolute;width:44px;height:44px;min-height:0;margin:0;padding:0;border-width:0;border-radius:22px;background-color:rgba(0,0,0,0);}
+.unity-button.simpuljejak:focus{border-width:3px;border-color:rgb(255,140,40);}
+.kilasbalik{margin-top:6px;}
+.rincijejak{--rupa:"kertas";--isi:rgb(255,255,255);--isi2:rgb(243,235,252);--tepi:rgb(178,152,216);--tebal:1;--sudut:14;padding:14px 22px;min-height:172px;}
+.rincijejak>.unity-label{margin:3px 0;}
+/* layar hasil stasiun: dua kolom */
+.kolomhasil{flex-direction:row;align-items:flex-start;}
+.kolomkiri{width:49%;padding-right:34px;}
+.kolomkanan{width:51%;padding:0 10px 0 4px;}
+.hasillab .umpan.kesan,.temanmisi .umpan.kesan{--isi:rgb(255,255,255);--isi2:rgb(243,235,252);--tepi:rgb(150,104,236);margin-top:30px;margin-bottom:16px;}
+.temanmisi{margin-top:8px;}
+.temanmisi .umpan.kesan{margin-top:22px;margin-bottom:10px;min-height:112px;}
+.wajahteman{margin-top:10px;flex-wrap:wrap;}
+.unity-button.wajah{--rupa:"kosong";width:92px;height:92px;min-height:0;margin:0 14px 0 0;padding:0;border-width:0;border-radius:46px;background-color:rgba(0,0,0,0);align-items:center;justify-content:center;opacity:.62;transition-property:scale,opacity;transition-duration:.18s;}
+.unity-button.wajah:hover,.unity-button.wajah:focus{opacity:1;scale:1.06;}
+.unity-button.wajah:focus{border-width:3px;border-color:rgb(255,140,40);}
+.unity-button.wajah.pilih{opacity:1;scale:1.12;}
+.unity-button.wajah>*{margin:0;}
+.hasillab .setel>.nama{width:270px;}
+.hasillab .capnilai{width:176px;height:176px;}
+.hasillab .angkacap{font-size:76px;}
+.bandingnilai{margin:4px 0 0 6px;color:rgb(10,92,62);}
+.banding{margin-bottom:8px;}
+.fotobanding{height:300px;overflow:hidden;border-width:5px;border-color:rgb(104,62,188);border-radius:16px;-unity-background-scale-mode:scale-and-crop;}
+.potongbanding{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden;}
+.isibanding{position:absolute;left:0;top:0;-unity-background-scale-mode:scale-and-crop;}
+.garisbanding{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background-color:rgb(255,160,70);}
+.capbanding{position:absolute;bottom:10px;padding:4px 14px;border-radius:12px;background-color:rgb(44,20,62);color:#fff;font-size:18px;-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/Inter-SemiBold.ttf");}
+.capbanding.kiri{left:10px;}
+.capbanding.kanan{right:10px;}
+.lega .kolomhasil{flex-direction:column;align-items:stretch;}
+.lega .kolomkiri,.lega .kolomkanan{width:100%;padding:0;}
+.lega .fotobanding{height:200px;}
 .unity-button.opsilab{-unity-text-align:middle-left;margin:6px 4px 11px 4px;padding:9px 50px 9px 22px;}
 .opsilab>Ikon{position:absolute;right:14px;}
 .dua{flex-direction:row;flex-wrap:wrap;justify-content:space-between;}
@@ -247,9 +293,9 @@ Button{transition-property:color,translate,scale,rotate,opacity;transition-durat
 .selb{--rupa:"stiker";--isi:rgb(255,240,200);--isi2:rgb(255,222,150);--tepi:rgb(66,34,92);--tebal:2;--dalam:3;--sudut:10;width:50px;height:78px;align-items:center;justify-content:flex-end;margin:4px;color:var(--tinta);}
 .selbaris{margin-bottom:10px;justify-content:center;}
 .bulat.tombol{--sudut:28;width:58px;height:56px;padding:0;font-size:32px;-unity-text-align:middle-center;}
-.daur{margin:4px 0 8px 0;}
-.daur .bulat.tombol{width:48px;height:44px;margin:0 2px 5px 2px;padding:0 0 4px 0;font-size:28px;flex-shrink:0;}
-.nilaidaur{--rupa:"stiker";--isi:rgb(255,255,255);--isi2:rgb(240,230,251);--tepi:rgb(104,62,188);--tebal:2.5;--dalam:0;flex-grow:1;flex-shrink:1;margin:0 12px;padding:8px 14px;min-height:46px;color:var(--tinta);-unity-text-align:middle-center;-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/Inter-SemiBold.ttf");}
+.daur{margin:2px 0 3px 0;}
+.daur .bulat.tombol{width:48px;height:42px;margin:0 2px 5px 2px;padding:0 0 4px 0;font-size:28px;flex-shrink:0;}
+.nilaidaur{--rupa:"stiker";--isi:rgb(255,255,255);--isi2:rgb(240,230,251);--tepi:rgb(104,62,188);--tebal:2.5;--dalam:0;flex-grow:1;flex-shrink:1;margin:0 12px;padding:5px 14px;min-height:42px;color:var(--tinta);-unity-text-align:middle-center;-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/Inter-SemiBold.ttf");}
 .nilaidaur.kosong{--isi:rgb(226,214,240);--isi2:rgb(212,198,230);color:rgb(92,70,112);}
 .kompas{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:8px;}
 .kompas>*{width:32%;}
@@ -271,6 +317,9 @@ Button{transition-property:color,translate,scale,rotate,opacity;transition-durat
 .tanda.layarlab{translate:0 0;align-items:stretch;}
 .tanda.layarlab .isi{--rupa:"kosong";padding:0;margin:0;flex-grow:1;white-space:normal;}
 .tanda.layarlab Label{white-space:normal;flex-grow:1;width:100%;height:100%;margin:0;padding:0;-unity-text-align:middle-center;color:#fff;-unity-font-definition:url("project://database/Assets/_RWB/Antarmuka/Inter-SemiBold.ttf");}
+.tanda.kartulab{transform-origin:left center;}
+.tanda.layarlab.kartulab .isi,.tanda.layarlab.kartulab Label{white-space:nowrap;}
+.tanda.kartulab Label{color:rgb(52,30,4);-unity-text-align:middle-left;padding-left:8px;}
 /* Kurangi gerak: paling akhir dan paling khusus, supaya menang dari semua aturan di atas */
 .diam *,.diam .tanda.gerak,.diam .tabirgaris.gerak,.diam .pin.anim{transition-duration:0s;}
 
@@ -340,9 +389,9 @@ Button{transition-property:color,translate,scale,rotate,opacity;transition-durat
 .kontras .nomorpulau,.kontras .unity-button.petak:hover:enabled .nomorpulau,.kontras .unity-button.petak:focus:enabled .nomorpulau{color:rgb(255,221,64);}
 .kontras .unity-button.petak:hover:enabled .kartupulau,.kontras .unity-button.petak:focus:enabled .kartupulau{--redup:#fff;border-color:rgb(255,221,64);border-width:5px;}
 .kontras .jelajah{background-color:rgba(0,0,0,.88);}
-.kontras .kartusikap,.kontras .tanda.ucapan .isi,.kontras .jendela,.kontras .panel,.kontras .kartu,.kontras .dialog .kotak,.kontras .lab,.kontras .tanda .isi,.kontras .minikartu,.kontras .materi,.kontras .umpan,.kontras .sub,.kontras .orang .satu,.kontras .hasil>.kartu,.kontras .toast>.kartu,.kontras .nilaidaur,.kontras .braille,.kontras .selb{--rupa:"kosong";--redup:rgb(255,255,255);--teal2:rgb(255,221,64);background-color:rgb(0,0,0);color:rgb(255,255,255);border-width:2px;border-radius:12px;border-color:rgb(255,255,255);rotate:0deg;}
+.kontras .kartusikap,.kontras .tanda.ucapan .isi,.kontras .jendela,.kontras .panel,.kontras .kartu,.kontras .dialog .kotak,.kontras .lab,.kontras .tanda .isi,.kontras .minikartu,.kontras .rincijejak,.kontras .materi,.kontras .umpan,.kontras .sub,.kontras .orang .satu,.kontras .hasil>.kartu,.kontras .toast>.kartu,.kontras .nilaidaur,.kontras .braille,.kontras .selb{--rupa:"kosong";--redup:rgb(255,255,255);--teal2:rgb(255,221,64);background-color:rgb(0,0,0);color:rgb(255,255,255);border-width:2px;border-radius:12px;border-color:rgb(255,255,255);rotate:0deg;}
 .kontras .kartu.orang{background-color:rgba(0,0,0,0);border-width:0;}
-.kontras .judul,.kontras .jendela .judul,.kontras .lab .judullab{color:rgb(255,221,64);}
+.kontras .kepalaumpan,.kontras .umpan.ya .kepalaumpan,.kontras .umpan.belum .kepalaumpan,.kontras .bandingnilai,.kontras .judul,.kontras .jendela .judul,.kontras .lab .judullab{color:rgb(255,221,64);}
 .kontras .lapis,.kontras .tabir{background-color:rgb(0,0,0);}
 .kontras .tombol,.kontras .opsi,.kontras .unity-button.opsilab{--rupa:"kosong";color:rgb(0,0,0);background-color:rgb(255,255,255);border-width:3px;border-color:rgb(255,255,255);border-radius:12px;rotate:0deg;}
 .kontras .unity-button.tombol:hover:enabled,.kontras .unity-button.opsi:hover:enabled{background-color:rgb(255,240,170);}

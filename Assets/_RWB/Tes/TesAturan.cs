@@ -146,5 +146,12 @@ public class TesAturan
         for (int l = 0; l < 3; l++) for (int t = 0; t < 2; t++) for (int p = 0; p < 3; p++) for (int d = 0; d < 2; d++) if (AlatTanda.Keadaan.All(k => new AlatTanda { lampu = l, letak = t, pesan = p, daya = d }.Gagal(k) == null)) lolos++;
         Assert.AreEqual(1, lolos);
     }
+    [Test] public void KesanMenyebutPilihanPemain()
+    {
+        Jejak J(string dulu, int coba) => new Jejak { judul = "x", dulu = dulu, jadi = "y", coba = coba };
+        Assert.IsNull(Kesan.Terberat(new[] { J(null, 1) })); Assert.AreEqual("b", Kesan.Terberat(new[] { J("a", 2), J("b", 4), J(null, 1) }).dulu);
+        Assert.AreEqual("\"bangku di tengah\"", Kesan.Kutip(" \"bangku di tengah\". ")); StringAssert.Contains("\"bangku di tengah\"", Kesan.Tuan("sari", 70, 70, new[] { J("bangku di tengah", 2) }));
+        foreach (var t in new[] { "luna", "mika", "alex", "raka", "sari" }) Assert.AreNotEqual(Kesan.Tuan(t, 95, 70, new[] { J(null, 1) }), Kesan.Tuan(t, 40, 70, new[] { J("a", 3) }));
+    }
     [Test] public void NilaiLabDihitung() { Assert.AreEqual(73, new NilaiLab { paham = 100, terap = 70, putus = 50 }.Rata); Assert.AreEqual(85, NilaiLab.Rerata(new[] { NilaiLab.Coba(1), NilaiLab.Coba(2) })); Assert.AreEqual(30, NilaiLab.Coba(9)); }
 }

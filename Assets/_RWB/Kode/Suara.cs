@@ -15,5 +15,5 @@ public class Suara:MonoBehaviour{
  public void Latar(string n,float kuat,bool musik=false){if(!putar.TryGetValue(n,out var x)){if(kuat<=0)return;var c=Pustaka.Ini.Suara(n);if(!c)return;var s=gameObject.AddComponent<AudioSource>();s.clip=c;s.loop=true;s.volume=0;s.Play();x=(s,0,musik);}putar[n]=(x.s,kuat*(P.setelan.modeTenang&&n=="sirene"?.35f:1),musik||x.musik);}
  public void Musik(string n,float kuat=.7f){foreach(var k in new List<string>(putar.Keys))if(putar[k].musik&&k!=n)Latar(k,0);if(!string.IsNullOrEmpty(n))Latar(n,kuat,true);}
  public void HentikanLatar(){foreach(var k in new List<string>(putar.Keys))if(!putar[k].musik)Latar(k,0);}
- void Update(){foreach(var k in new List<string>(putar.Keys)){var x=putar[k];x.s.volume=Mathf.MoveTowards(x.s.volume,x.mau*V(x.musik),Time.unscaledDeltaTime*.55f);if(x.mau<=0&&x.s.volume<=0){Destroy(x.s);putar.Remove(k);}}}
+ readonly List<string> kunci=new();void Update(){kunci.Clear();kunci.AddRange(putar.Keys);foreach(var k in kunci){var x=putar[k];x.s.volume=Mathf.MoveTowards(x.s.volume,x.mau*V(x.musik),Time.unscaledDeltaTime*.55f);if(x.mau<=0&&x.s.volume<=0){Destroy(x.s);putar.Remove(k);}}}
 }}

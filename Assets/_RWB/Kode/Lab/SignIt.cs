@@ -25,11 +25,28 @@ public class SignIt:MiniGame{
  protected override IEnumerator Main(){Jauh();if(lanjutan){yield return Lanjut();yield break;}int n=Ada?7:6,ke=1;
   yield return Perhatian(ke++,n);yield return Bahasa(ke++,n);yield return Unsur(ke++,n);yield return Wajah(ke++,n);yield return Kalimat(ke++,n);if(Ada)yield return Video(ke++,n);yield return Amati(ke,n);}
  // ---- 1. perhatian dulu
+ static readonly Vector3 AWAL=new(-5.75f,0,10.3f),AKU=new(-6.85f,0,9.75f);GameObject masker;
+ static readonly Vector3[] TEMPAT={AWAL+new Vector3(-.10f,0,-1.05f),new(-6.95f,0,7.75f),new(-6.55f,0,9.55f)};
+ void Pandang(int no){if(no==0)Kamera(new(-8.15f,1.65f,7.95f),new(-5.85f,1.30f,9.85f));else if(no==1)Kamera(new(-6.6f,1.95f,4.9f),new(-5.9f,1.25f,9.6f));else Jauh();}
+ void Semula(int no){Aku.tahan=null;Aku.bicara=false;if((Tuan.transform.position-AWAL).sqrMagnitude>.02f)G(Tuan).Ke(new[]{AWAL},2);if(no==2)HadapVicent();else Hadap(0);Tuan.tahan=no==0?"ponsel":null;Peran(Melangkah(TEMPAT[no],AWAL));}
+ IEnumerator Panggil(int no,int k){switch(no*10+k){
+   case 0:yield return Melangkah(AWAL+new Vector3(-.16f,0,-.52f),AWAL+new Vector3(.1f,0,0),1.2f);Aku.Gerak("tunjuk",1.5f);yield return Jeda(.7f);Tuan.tahan=null;HadapVicent();yield return Jeda(.4f);yield return Melangkah(TEMPAT[0],AWAL,1.2f);break;
+   case 1:Aku.Gerak("lambai",3);yield return Jeda(2);Kata(Tuan,"(masih membaca)");break;
+   case 2:yield return Melangkah(AWAL+new Vector3(-.10f,0,-.46f),AWAL,2.2f);Aku.Gerak("sorak",1.2f);yield return Jeda(.45f);Tuan.tahan=null;Tuan.Reaksi("Kaget",2.6f,1);G(Tuan).hadap=P.pemain.transform.position;yield return Jeda(.9f);yield return Jalan(AWAL+new Vector3(.45f,0,.25f),1.8f);G(Tuan).hadap=P.pemain.transform.position;Tuan.Geleng();break;
+   case 10:Aku.Gerak("tunjuk");StartCoroutine(Kedip());yield return Jeda(1.1f);HadapVicent();yield return Jeda(.6f);Aku.Gerak("lambai");Tuan.Gerak("lambai");break;
+   case 11:Aku.Gerak("lambai",3.4f);yield return Jeda(2.2f);foreach(var t in ramai)if(t){t.tatap=P.pemain.transform;t.Reaksi("bingung",2,.8f);}break;
+   case 12:Aku.Gerak("ponsel",3);yield return Jeda(1.3f);P.suara.Bunyi("klik",.5f);Kata(Tuan,"1 pesan belum dibuka",6);break;
+   case 20:yield return Melangkah(new(-6.35f,0,9.05f),AWAL,1.6f);if(masker)Destroy(masker);P.suara.Bunyi("pasang",.5f);Aku.Reaksi("Senang",3,1);HadapVicent();yield return Jeda(.4f);Tuan.Angguk();break;
+   case 21:yield return Melangkah(AWAL+new Vector3(-.38f,0,-.12f),AWAL,1.9f);Tuan.Reaksi("Kaget",2,.8f);yield return Jeda(.4f);yield return Jalan(AWAL+new Vector3(.55f,0,.15f),1.6f);G(Tuan).hadap=P.pemain.transform.position;break;
+   case 22:Aku.bicara=true;Kata(Aku,"(suara dari balik masker)",3);yield return Jeda(1.2f);Tuan.tahan="condong";yield return Jeda(1.8f);Aku.bicara=false;Tuan.tahan=null;Tuan.Geleng();break;}}
+ readonly System.Collections.Generic.List<Tokoh> ramai=new();
  IEnumerator Perhatian(int ke,int n){(string t,float hadap,string[] o,string[] u)[] S={
    ("Mika sedang membaca di ponsel. Kamu berdiri selangkah di belakangnya dan lorongnya terlalu sempit untuk berjalan ke depannya.",0,new[]{"Menepuk bahu atau lengan atasnya satu dua kali","Melambaikan tangan dari belakang","Menepuk puncak kepalanya pelan"},new[]{"Tepukan ringan di bahu atau lengan atas memang lazim dipakai. Setelah ia menoleh, beri ia ruang untuk melihat wajah dan tanganmu.","Ia belum bisa melihat lambaianmu dari belakang.","Kepala bukan tempat untuk menepuk orang yang tidak dekat denganmu. Bahu atau lengan atas sudah cukup."}),
    ("Mika berada di seberang ruangan yang ramai dan sedang membelakangimu. Kamu perlu memanggilnya sekarang.",0,new[]{"Menyalakan dan mematikan lampu ruangan pelan-pelan","Melambai lebar dari tempatmu berdiri","Mengirim pesan lalu menunggu ia membuka ponselnya"},new[]{"Perubahan cahaya terlihat ke arah mana pun ia menghadap. Lakukan pelan karena kedip yang cepat bisa dikira tanda bahaya.","Ia sedang membelakangimu, jadi lambaian selebar apa pun tidak terlihat.","Pesannya sampai, tetapi kamu tidak tahu kapan ia membacanya."}),
    ("Mika sudah menoleh. Jendela yang terang ada tepat di belakangmu dan kamu memakai masker. Apa yang kamu betulkan dulu?",235,new[]{"Bergeser supaya wajahmu terkena cahaya lalu membuka masker","Mendekat sampai jarak satu jengkal","Berbicara lebih pelan dan lebih keras"},new[]{"Cahaya dari belakang membuat wajahmu gelap dan masker menutup separuh rautmu. Wajah yang terlihat jelas adalah bagian dari pesannya.","Terlalu dekat. Lawan bicaramu perlu melihat wajah dan kedua tanganmu sekaligus.","Yang menghalangi bukan suaramu. Wajahmu yang belum terlihat."})};
-  foreach(var s in S){pn.Tingkat(ke,n,"Dapatkan perhatian dulu",s.t);Layar("...");if(s.hadap>0)HadapVicent();else Hadap(0);var q=s;yield return Pilih(s.o,0,s.u,paham,k=>{if(k!=0){if(q.hadap>0)Tuan.Reaksi("bingung",1.6f,.6f);return;}if(q.t.Contains("seberang"))StartCoroutine(Kedip());HadapVicent();});}}
+  int no=0;foreach(var s in S){int q=no++;pn.Tingkat(ke,n,"Dapatkan perhatian dulu",s.t);Layar("...");Pandang(q);Semula(q);if(q==1)foreach(var(id,x,z,a)in new[]{("s03",-4.55f,8.95f,300f),("s08",-7.35f,9.25f,80f),("s11",-4.95f,9.45f,200f)}){var t=Undang(id,new(x,0,z),a);t.bicara=id!="s08";ramai.Add(t);}if(q==2){masker=Kenakan(Aku,true,(PrimitiveType.Sphere,new(0,.030f,.075f),new(.150f,.105f,.105f),new(.62f,.82f,.93f)));}
+   yield return Pilih(s.o,0,s.u,paham,k=>{pulih=()=>Semula(q);Peran(Panggil(q,k));});Urung();if(q==1){Pulangkan();ramai.Clear();}}
+  Tuan.tahan=null;if(masker)Destroy(masker);Peran(Melangkah(AKU,AWAL));Jauh();}
  // ---- 2. dua bahasa
  IEnumerator Bahasa(int ke,int n){HadapVicent();Layar("BISINDO");yield return Baca(ke,n,"Dua bahasa isyarat","Di Indonesia ada dua nama yang sering tertukar.",0,1);
   pn.Tingkat(ke,n,"BISINDO atau SIBI?","Tentukan milik siapa tiap ciri di bawah ini.","BISINDO dan SIBI sama-sama dipakai di Indonesia. Tanyakan mana yang dipakai lawan bicaramu.");var o=new[]{"BISINDO","SIBI"};

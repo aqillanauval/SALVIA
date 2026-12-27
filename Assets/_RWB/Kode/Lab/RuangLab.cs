@@ -18,9 +18,9 @@ public class RuangLab:Misi{
  IEnumerator Tamu(string t){yield return Bicara($"lab.{t}.{(DataMini.Milik(t).All(d=>Sm.Lab(d.id)==null)?"kenal":"lagi")}");DataMini d=null;bool lanjutan=false;yield return UI.PilihMini(t,(x,y)=>(d,lanjutan)=(x,y));if(d==null)yield break;
   if(Sm.Lab(d.id)==null)yield return Bicara($"lab.{d.id}.kenal");
   for(bool ulang=true;ulang;){ulang=false;var(p0,a0)=(P.pemain.transform.position,P.pemain.transform.eulerAngles.y);main=(MiniGame)gameObject.AddComponent(d.pengendali);main.Siap(this,d,lanjutan);yield return main.Mulai();bool batal=main.batal;P.pemain.Pindah(p0,a0);var(tp,ta)=P.Tempat(t);T(t).duduk=false;G(t).Pindah(tp,ta);
-   if(batal){Destroy(main);main=null;yield break;}foreach(var k in new[]{"k1","k2"}){tanda.Remove("benar");yield return Bicara($"lab.{d.id}.{k}");main.putus.Add(tanda.Contains("benar")?100:0);}
-   var h=main.Nilai;Destroy(main);main=null;bool dulu=Sm.Bintang(d.id),punya=Sm.Lencana(t);Sm.SetLab(h);bool baru=!dulu&&Sm.Bintang(d.id),lencana=!punya&&Sm.Lencana(t);if(baru)foreach(var i in d.info)Sm.Catat(i);Sm.Simpan();Papan();if(baru){P.suara.Bunyi("selesai",.7f);T(t).Reaksi("Senang",3,1,"sorak");}
-   yield return UI.HasilLab(d,h,baru,lencana,y=>ulang=y);if(baru){ulang=false;yield return Bicara($"lab.{d.id}.selesai");}if(lencana){Pajang(t,true);yield return Bicara($"lab.{t}.lencana");if(Lengkap){Umbul();P.suara.Bunyi("selesai");yield return Bicara("lab.penuh");}}if(baru&&Penuh)yield return Bicara("lab.bintang");}
+   if(batal){Destroy(main);main=null;yield break;}foreach(var k in new[]{"k1","k2"}){tanda.Remove("benar");string nas=$"lab.{d.id}.{k}";yield return Bicara(nas);bool y=tanda.Contains("benar");main.putus.Add(y?100:0);var s=Naskah.Bagian[nas].First(b=>b.pilihan!=null);string Isi(int i)=>Naskah.Isi(s.pilihan[i].teks);int tepat=s.pilihan.FindIndex(x=>Naskah.Bagian[x.ke].Any(b=>b.tanda=="benar"));var balas=Naskah.Bagian[s.pilihan[UI.Pilihan].ke].FirstOrDefault(b=>b.tanda==null&&b.pilihan==null);main.jejak.Add(new(){judul=k=="k1"?"Keputusan pertama di lapangan":"Keputusan kedua di lapangan",dulu=y?null:Isi(UI.Pilihan),akibat=y||balas==null?null:Naskah.Isi(balas.teks),jadi=Isi(tepat),coba=y?1:99});}
+   var m=main;var h=m.Nilai;main=null;bool dulu=Sm.Bintang(d.id),punya=Sm.Lencana(t);var lama=Sm.Lab(d.id);Sm.SetLab(h);bool baru=!dulu&&Sm.Bintang(d.id),lencana=!punya&&Sm.Lencana(t);if(baru)foreach(var i in d.info)Sm.Catat(i);Sm.Simpan();Papan();T(t).Reaksi(h.Rata>=DataMini.Target?"Senang":"ramah",3,1,baru?"sorak":"angguk");if(baru)P.suara.Bunyi("selesai",.7f);
+   yield return UI.HasilLab(d,h,lama,baru,lencana,m,y=>ulang=y);foreach(var r in new[]{m.sebelum,m.sesudah})if(r)Destroy(r);Destroy(m);if(baru){ulang=false;yield return Bicara($"lab.{d.id}.selesai");}if(lencana){Pajang(t,true);yield return Bicara($"lab.{t}.lencana");if(Lengkap){Umbul();P.suara.Bunyi("selesai");yield return Bicara("lab.penuh");}}if(baru&&Penuh)yield return Bicara("lab.bintang");}
   Arahkan();}
  // ---- benda
  /// Menyalin benda dari model ruang. Semua salinan dibuang bersama lewat Bereskan.
@@ -29,7 +29,7 @@ public class RuangLab:Misi{
  public void Bereskan(){foreach(var g in keluaran)if(g)Destroy(g);keluaran.Clear();}
  Material polos;readonly Dictionary<Color,Material> cat=new();
  /// Bahan polos berwarna, meniru bahan benda di ruang ini.
- public Material Cat(Color w){if(cat.TryGetValue(w,out var m)&&m)return m;polos??=model.Find("lab_kartu").GetComponentInChildren<MeshRenderer>(true).sharedMaterial;m=new Material(polos);m.SetColor("_BaseColor",w);m.SetFloat("_Smoothness",.12f);m.SetFloat("_Metallic",0);return cat[w]=m;}
+ public Material Cat(Color w){if(cat.TryGetValue(w,out var m)&&m)return m;polos??=model.Find("lab_kartu").GetComponentInChildren<MeshRenderer>(true).sharedMaterial;m=new Material(polos);/* tanpa mode gambar, uv kotak bawaan Unity terbaca sebagai logam dan nyala, dan gambarnya tidak tampil */m.EnableKeyword("_TEKSTUR");m.SetColor("_BaseColor",w);m.SetFloat("_Kilap",-.84f);return cat[w]=m;}
  readonly Dictionary<string,Material> cetak=new();
  /// Bahan bergambar, misalnya potret tokoh di bidak maket.
  public Material Gambar(string n){if(cetak.TryGetValue(n,out var m)&&m)return m;m=new Material(Cat(Color.white)){name=n};m.SetTexture("_BaseMap",Pustaka.Ini.Gambar(n));return cetak[n]=m;}

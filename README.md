@@ -14,7 +14,7 @@ SALVIA adalah game petualangan 3D tentang kesiapsiagaan bencana yang inklusif. C
 - ACCESS LAB dengan 14 mini-game dan catatan yang mencantumkan sumbernya.
 - Teks sampai 200%, kontras tinggi, mode kurangi gerak, dan pilihan bermain dengan papan ketik saja.
 
-Status: Beta, versi 1.3.0, untuk PC Windows.
+Status: Beta, versi 1.4.0, untuk PC Windows.
 
 ## Membuka proyek
 

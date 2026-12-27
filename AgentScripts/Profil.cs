@@ -1,0 +1,8 @@
+using System.Collections.Generic;using System.Linq;using UnityEditor.Profiling;using UnityEditorInternal;
+/// Profil.Baca "berkas,batas ms" → isi tiap gambar yang tersendat dari rekaman RWB.exe -profil (waktu sendiri terbesar di benang utama, beserta jalurnya)
+public static class Profil{
+ public static string Baca(string a){int k=a.LastIndexOf(',');float batas=float.Parse(a.Substring(k+1));var t=typeof(ProfilerDriver).Assembly.GetTypes().FirstOrDefault(x=>x.Name=="ProfilerUserSettings");t?.GetProperty("frameCount")?.SetValue(null,2000);ProfilerDriver.ClearAllFrames();if(!ProfilerDriver.LoadProfile(a.Substring(0,k),false))return "gagal memuat";var o=new List<string>{$"gambar {ProfilerDriver.firstFrameIndex}..{ProfilerDriver.lastFrameIndex}"};
+  for(int f=ProfilerDriver.firstFrameIndex;f<=ProfilerDriver.lastFrameIndex;f++){float ms;using(var r=ProfilerDriver.GetRawFrameDataView(f,0)){if(!r.valid)continue;ms=r.frameTimeMs;}if(ms<batas)continue;using var h=ProfilerDriver.GetHierarchyFrameDataView(f,0,HierarchyFrameDataView.ViewModes.MergeSamplesWithTheSameName,HierarchyFrameDataView.columnSelfTime,false);var L=new List<(float s,string n)>();
+   void T(int id,string j){var c=new List<int>();h.GetItemChildren(id,c);foreach(int x in c){string n=h.GetItemName(x);L.Add((h.GetItemColumnDataAsFloat(x,HierarchyFrameDataView.columnSelfTime),j+n));T(x,(j.Length>110?"…"+j.Substring(j.Length-110):j)+n+" > ");}}T(h.GetRootItemID(),"");o.Add($"#{f} {ms:0} ms");foreach(var x in L.OrderByDescending(x=>x.s).Take(5))if(x.s>3)o.Add($"   {x.s:0.0} {x.n}");}
+  ProfilerDriver.ClearAllFrames();return string.Join("\n",o);}
+}
