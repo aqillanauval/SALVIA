@@ -1,0 +1,93 @@
+# Misi 0: Hari Pertama
+# Gaya bahasa semua naskah: kalimat utuh yang saling menyambung, sedikit koma, konteksnya jelas sejak kalimat pertama.
+== m0.sambut
+naya:Senang| Nah, ini dia orang yang kami tunggu. Selamat datang di Rumah Layanan Disabilitas UB, Vicent. Panggil saja aku Bu Naya.
+vicent:| Terima kasih, Bu. Aku mahasiswa FILKOM yang mendaftar jadi Academic Buddy. Kebetulan aku juga sedang membuat PetaAkses, aplikasi peta yang menunjukkan jalan mana saja yang bisa dilalui semua orang.
+naya:menenangkan| Niatmu bagus sekali. Tapi ingat satu hal sejak awal, ya. Academic Buddy itu teman belajar dan bukan penyelamat. Kamu akan belajar sama banyaknya dengan pasanganmu.
+naya:| Sebelum berangkat, Ibu ingin tahu caramu memandang kampus ini. Perhatikan foto koridor berikut lalu tandai semua hal yang bisa membuat orang terjebak saat keadaan darurat.
+
+== m0.sambut2
+naya:Berpikir| Menarik. Jawabanmu Ibu simpan dulu dan akan kita buka lagi di akhir cerita. Ibu penasaran apakah nanti matamu masih melihat hal yang sama.
+naya:Senang| Pasanganmu bernama Alex dari Sistem Informasi. Dia sudah menunggu di depan Gedung F dan punya banyak cerita tentang jalan-jalan di kampus ini.
+vicent:lega| Siap, Bu. Aku berangkat sekarang.
+
+== m0.rak
+|Di rak ini ada senter, kotak P3K, rambu lipat, dan ramp portabel. Semuanya ditaruh setinggi pinggang supaya orang yang duduk di kursi roda pun bisa mengambilnya sendiri.
+
+== m0.papan
+|Di tengah papan rencana ada tulisan besar dari spidol merah: "Tanya dulu, baru bantu." Sepertinya kalimat ini akan sering kamu dengar.
+
+== m0.tamu
+reno:lapar| Cent! Sebenarnya aku ke sini cuma mau pinjam charger. Tapi katanya di sini ada biskuit gratis, jadi sekalian saja aku duduk.
+vicent:Tertawa| Dari dulu kalau ada makanan gratis pasti kamu yang pertama tahu.
+reno:Tertawa| Itu namanya kesiapsiagaan bencana lapar. Aku sudah latihan sejak semester satu.
+
+== m0.alex
+alex:yakin| Sweter itu persis seperti di foto profilmu, jadi kamu pasti Vicent. Aku Alex. Akhirnya ada juga teman satu fakultas yang mau membuat peta untuk orang sepertiku.
+vicent:| Halo, Alex! Boleh aku bantu dorong kursimu sampai ke dalam?
+alex:tegas| Kebanyakan orang langsung mendorong tanpa bertanya, jadi makasih kamu sudah tanya dulu. Jawabannya tidak perlu. Tanganku masih kuat dan aku lebih suka mengemudi sendiri.
+vicent:lega| Siap. Kalau nanti kamu butuh bantuan, kamu yang bilang, ya.
+? Alex melirik ponselmu dan penasaran dengan PetaAkses. Apa yang kamu katakan?
+- "Aplikasiku memberi nilai ke setiap jalan. Kalau warnanya hijau berarti semua orang bisa lewat." -> m0.alex.klaim
+- "Petanya masih kosong. Biasanya kamu lewat mana dan apa yang membuatmu harus memutar?" -> m0.alex.tanya
+
+== m0.alex.klaim
+alex:ngakak| Semua orang itu siapa? Aku yang memakai kursi roda, Luna yang netra, atau Bu Sari yang berjalan dengan alat bantu?
+vicent:mikir| Eh, iya juga. Aku memberi satu nilai yang sama untuk kalian bertiga.
+>> klaim
+alex:| Nah, di situ masalahnya. Jalan yang nyaman untuk Luna bisa saja mustahil untukku. Satu warna hijau tidak bisa mewakili kami semua.
+
+== m0.alex.tanya
+alex:Senang| Wah, baru kali ini ada pembuat aplikasi yang bertanya dulu sebelum pamer fitur. Kita bakal cocok.
+
+== m0.alex2
+alex:yakin| Saranku begini. Biarkan aplikasimu menampilkan angka apa adanya, seperti lebar jalan dan tinggi undakan. Nanti setiap orang bisa menilai sendiri apakah jalan itu cocok untuknya.
+alex:| Contohnya aku. Kursiku perlu jalan selebar 92 sentimeter dan hanya sanggup menaiki undakan setinggi 2 sentimeter. Dua angka itu menentukan ke mana saja aku bisa pergi hari ini.
+vicent:mikir| Berarti tugasku mengukur jalannya dan bukan menebak kemampuan orangnya.
+alex:Senang| Tepat sekali. Ayo mulai dari tiga tempat yang paling sering membuatku memutar jauh. Ada jalur belakang, trotoar Jalan Samantha Krida, dan tangga pintas di dekatnya.
+
+== m0.ukur.FL
+alex:tegas| Cuma 80 sentimeter. Sebenarnya jalannya lebar, tapi separuhnya habis dipakai parkir motor.
+vicent:mikir| Jadi kalau motornya dipindahkan kamu langsung bisa lewat sini?
+alex:yakin| Langsung bisa. Padahal ini jalur paling teduh di kampus dan selama ini aku cuma memandanginya dari jauh.
+
+== m0.ukur.KR
+alex:Berpikir| Tingginya 14 sentimeter. Buatmu itu satu langkah kecil sambil main ponsel. Buatku itu tembok.
+vicent:| Aku jadi malu. Di aplikasiku ruas ini sudah telanjur kuberi warna hijau.
+alex:ngakak| Sekarang kamu tahu kenapa aku tidak pernah percaya warna hijau.
+
+== m0.ukur.GR
+alex:| Inilah tangga pintas yang terkenal itu. Kata semua orang ini jalan tercepat ke Rumah Layanan. Kalau anak tangganya dijumlahkan tingginya 60 sentimeter.
+vicent:mikir| Tercepat untuk orang yang bisa naik tangga, sedangkan kamu harus memutar jauh.
+alex:Senang| Pelan-pelan cara berpikirmu mulai berubah dan aku suka itu.
+
+== m0.habis
+alex:yakin| Tiga tempat sudah terukur. Sekarang aku mau menunjukkan sesuatu di dalam Gedung F. Kampus baru saja memasang poster jalur evakuasi dan aku penasaran panahnya mengarah ke mana.
+
+== m0.poster
+|Di poster itu tertulis: "JALUR EVAKUASI. Ikuti panah hijau ke Tangga Barat. Jangan memakai lift."
+alex:| Panah hijaunya ke kiri. Kamu jalan duluan saja dan anggap ini darurat sungguhan. Aku ikut di belakangmu.
+
+== m0.tangga
+vicent:Kaget| Lho, panahnya menuju tangga. Terus kamu lewat mana?
+alex:tegas| Itu dia yang mau kutunjukkan. Buatmu jalurnya masih berlanjut ke bawah, sedangkan buatku jalurnya berhenti di sini.
+alex:| Lift tidak boleh dipakai dan satu-satunya jalan turun adalah tangga. Pembuat poster ini sepertinya lupa bahwa aku juga kuliah di lantai dua.
+? Kamu memandang tangga itu dan ikut membayangkannya. Apa yang kamu katakan ke Alex?
+- "Tenang saja. Kalau ada apa-apa, aku yang akan menggendongmu turun." -> m0.tangga.gendong
+- "Kalau keadaan darurat benar-benar terjadi, kamu ingin turun dengan cara apa?" -> m0.tangga.tanya
+
+== m0.tangga.gendong
+alex:tegas| Aku tahu niatmu baik, tapi tolong jangan. Kalau kakimu terpeleset di anak tangga kelima, kita berdua yang jatuh.
+alex:| Lebih baik tanyakan cara turun yang aman sekarang, selagi semuanya masih tenang.
+vicent:| Maaf, ya. Kalau begitu cara seperti apa yang paling aman untukmu?
+alex:yakin| Dengan kursi evakuasi. Di lantai empat sebenarnya ada satu, hanya saja belum ada orang yang pernah dilatih memakainya.
+
+== m0.tangga.tanya
+alex:yakin| Aku ingin turun dengan kursi evakuasi. Di lantai empat sebenarnya ada satu, hanya saja belum ada orang yang pernah dilatih memakainya.
+vicent:| Jadi alatnya sudah ada sejak dulu, tapi orang-orangnya yang belum siap.
+
+== m0.akhir
+vicent:mikir| Selama ini aku percaya jalur evakuasi pasti berlaku untuk semua orang. Ternyata ada yang tertinggal di lantai dua. Ini harus masuk ke peta.
+alex:Senang| Tulis faktanya saja supaya orang bisa membacanya tanpa berdebat: "Di lantai 2, jalur evakuasi berakhir di tangga."
+vicent:lega| Sudah kucatat. Besok kita jelajahi bagian kampus yang lain.
+alex:ngakak| Besok kampus menguji sirene bencana yang suaranya bisa membangunkan orang satu kecamatan. Siapkan telingamu.

@@ -1,0 +1,454 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 891f1cd93408d3246925dcdcfc4df2ad, type: 3}
+  m_Name: TamanRumahLayanan
+  m_EditorClassIdentifier: Assembly-CSharp::RWB.DataSalinan
+  jenis:
+  - nama: jd
+    bentuk:
+    - {fileID: -1548108840225938819, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -6987091557574479080, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -8340259527372673904, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -3705251745797054690, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -3705251745797054690, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -3705251745797054690, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000200000004000000
+    bayang: 0
+    batas:
+    - 55
+    - 190
+    - 800
+  - nama: ac
+    bentuk:
+    - {fileID: -6712032284376061829, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -7439818579631312875, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 0000000001000000
+    bayang: 1
+    batas:
+    - 60
+    - 160
+  - nama: tandon
+    bentuk:
+    - {fileID: -1345310141220690307, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -9076065944833785406, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 0000000001000000
+    bayang: 1
+    batas:
+    - 120
+    - 600
+  - nama: jk
+    bentuk:
+    - {fileID: 830515382595179711, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -3705251745797054690, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 0
+    batas:
+    - 700
+  - nama: rumah
+    bentuk:
+    - {fileID: 1675176021531413686, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 7682204235948413412, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 0000000001000000
+    bayang: 1
+    batas:
+    - 150
+    - 4000
+  - nama: rumahabu
+    bentuk:
+    - {fileID: -6734944972294655911, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 933113137453824555, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 0000000001000000
+    bayang: 1
+    batas:
+    - 150
+    - 4000
+  - nama: p-trembesi
+    bentuk:
+    - {fileID: -9209687896145967229, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1677888880744284459, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1018433923421112960, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-sawit
+    bentuk:
+    - {fileID: 1945141195938160534, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1898443105370346743, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -3744763827503825553, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-glodokan
+    bentuk:
+    - {fileID: -8532319861481952576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -2904403869745848746, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5048276761739341054, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-rindang
+    bentuk:
+    - {fileID: -5751291443076264161, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -7051266058810787564, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -1676188287819272377, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-kesambi
+    bentuk:
+    - {fileID: 4801836108369945075, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 7318636347596957452, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 3137872598568102844, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-sono
+    bentuk:
+    - {fileID: -8901966262991486107, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 9002118562905122377, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1385871423064547695, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: p-mahoni
+    bentuk:
+    - {fileID: -6660747342039823309, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 8979808114950290812, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -326972922368686250, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: motor
+    bentuk:
+    - {fileID: -6230952854989840988, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1720846258371553811, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 9106421656362920232, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 22
+    - 70
+    - 190
+  - nama: mobil
+    bentuk:
+    - {fileID: 4421801614652785640, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -2623605890200474616, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -1458272288787589955, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 40
+    - 130
+    - 420
+  - nama: lampu
+    bentuk:
+    - {fileID: -3424774378608711221, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -7261244542679426932, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5607945888434122444, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 60
+    - 160
+    - 420
+  - nama: pagar
+    bentuk:
+    - {fileID: -373750770712800448, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 4193665814089161466, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 744338413491070337, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 45
+    - 130
+    - 420
+  - nama: semak
+    bentuk:
+    - {fileID: -6160345866469870357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -2600925879111612580, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -7437134163228610599, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 26
+    - 80
+    - 240
+  - nama: pot
+    bentuk:
+    - {fileID: 7108276018606881186, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 162352982677699120, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 4395861405305185952, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 26
+    - 80
+    - 200
+  - nama: pagarhijau
+    bentuk:
+    - {fileID: -8145386816548537632, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -1824679030854396306, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -615608609872398125, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 26
+    - 80
+    - 260
+  - nama: semakmerah
+    bentuk:
+    - {fileID: -2882862816892167938, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 1
+    batas:
+    - 200
+  - nama: semakkuning
+    bentuk:
+    - {fileID: 1192220055096918122, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5307482877633398612, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 2208308711016557256, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 26
+    - 80
+    - 240
+  - nama: lentera
+    bentuk:
+    - {fileID: 8199440456028648090, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 2876492032810078788, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 0000000001000000
+    bayang: 1
+    batas:
+    - 40
+    - 200
+  - nama: pakis
+    bentuk:
+    - {fileID: -7113750463465204567, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 1
+    batas:
+    - 200
+  - nama: p-norfolk
+    bentuk:
+    - {fileID: 5923124153090964256, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 1448408115496533338, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5633348835378093047, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5053914928888799787, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5777347893385869357, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 36
+    - 125
+    - 4000
+  - nama: tiangbendera
+    bentuk:
+    - {fileID: -3511239129749298505, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 1
+    batas:
+    - 200
+  - nama: lampusurya
+    bentuk:
+    - {fileID: -6168294542278388038, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 1
+    batas:
+    - 200
+  - nama: bunga
+    bentuk:
+    - {fileID: -4001565796719163711, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: 5251526438748695229, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -5674640005339460837, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    - {fileID: -4563831982638909051, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 000000000100000002000000
+    bayang: 1
+    batas:
+    - 18
+    - 50
+    - 130
+  - nama: bangkubatu
+    bentuk:
+    - {fileID: 3582296405139719105, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    bahan:
+    - {fileID: -337503579056820576, guid: 2fd8da5764067e946aab0b1711238b81, type: 3}
+    mulaiBahan: 00000000
+    bayang: 1
+    batas:
+    - 200
+  petak:
+  - jenis: 9
+    mulai: 0
+    n: 3
+    batas:
+      m_Center: {x: 6.5, y: 5.69, z: -18}
+      m_Extent: {x: 27.5, y: 8, z: 17}
+  - jenis: 12
+    mulai: 3
+    n: 3
+    batas:
+      m_Center: {x: -1.5, y: 5.69, z: -11}
+      m_Extent: {x: 35.5, y: 8, z: 26}
+  - jenis: 10
+    mulai: 6
+    n: 2
+    batas:
+      m_Center: {x: -10.5, y: 5.69, z: -11}
+      m_Extent: {x: 26.5, y: 8, z: 24}
+  butir:
+  - p: {x: -14, y: -0.31, z: -28}
+    a: 1.7861478
+    s: {x: 4.9, y: 14.8, z: 5.1643558}
+    w: 12171446
+  - p: {x: 20, y: -0.31, z: -27}
+    a: 3.9273605
+    s: {x: 4.1, y: 11.9, z: 4.36711}
+    w: 11186094
+  - p: {x: 27, y: -0.31, z: -8}
+    a: 5.830188
+    s: {x: 3.8, y: 10.9, z: 4.029263}
+    w: 12237245
+  - p: {x: -3, y: -0.31, z: -30}
+    a: 5.9697676
+    s: {x: 4.0499997, y: 12.059999, z: 4.1887465}
+    w: 12040886
+  - p: {x: -30, y: -0.31, z: -10}
+    a: 0.7376485
+    s: {x: 2.2, y: 5.6, z: 2.35268}
+    w: 12304577
+  - p: {x: 27, y: -0.31, z: 8}
+    a: 2.32917
+    s: {x: 3, y: 8.3, z: 2.9748683}
+    w: 12303290
+  - p: {x: 9, y: -0.31, z: -28}
+    a: 0.44455007
+    s: {x: 4.1, y: 12.2, z: 3.7794993}
+    w: 11251633
+  - p: {x: -30, y: -0.31, z: 6}
+    a: 0.9606609
+    s: {x: 3, y: 8.3, z: 2.7856233}
+    w: 11580341
+  jalur: 0

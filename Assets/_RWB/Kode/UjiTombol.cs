@@ -1,0 +1,49 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;using System.Collections;using System.Collections.Generic;using System.Linq;using UnityEngine;using UnityEngine.InputSystem;using UnityEngine.InputSystem.LowLevel;using UnityEngine.UIElements;
+namespace RWB{
+/// Uji papan ketik dan mouse (RWB.exe -tekan): dari menu utama sampai berjalan, memutar kamera, peta, jeda, dan bicara, hanya lewat tombol. Hasil di tekan.txt.
+public class UjiTombol:MonoBehaviour{
+ public static readonly List<string> C=new();public static bool Selesai;Permainan P=>Permainan.Ini;
+#if !UNITY_EDITOR
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]static void DariPerintah(){if(Environment.GetCommandLineArgs().Contains("-tekan"))Mulai();}
+#endif
+ public static void Mulai(){C.Clear();Selesai=false;Simpanan.Uji=Application.runInBackground=true;Antarmuka.Otomatis=null;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+#if UNITY_EDITOR
+  InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+#endif
+  var g=new GameObject("UjiTombol");DontDestroyOnLoad(g);g.AddComponent<UjiTombol>();}
+ static IEnumerator Tahan(float lama,params Key[] k){InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState(k));for(float t=0;t<lama;t+=Time.unscaledDeltaTime)yield return null;InputSystem.QueueStateEvent(Keyboard.current,new KeyboardState());yield return null;yield return null;}
+ static void Cek(string n,bool ya,string ket=""){C.Add((ya?"LULUS ":"GAGAL ")+n+(ket==""?"":": "+ket));}
+ IEnumerator Bebas(float batas){float a=Time.realtimeSinceStartup;while(!P.Bebas&&Time.realtimeSinceStartup-a<batas){if(P.ui.Bicara)yield return Tahan(.06f,Key.Space);else if(P.ui.Terbuka&&!P.memuat){if((P.ui.GetComponent<UIDocument>().rootVisualElement.focusController.focusedElement as VisualElement)?.ClassListContains("gambartes")==true)yield return Tahan(.06f,Key.Tab);yield return Tahan(.06f,Key.Enter);}yield return new WaitForSecondsRealtime(.3f);}}
+ /// Halaman Tentang: panah berpindah bab, klik dan seret memutar pulau, semua bab terbuka, Kembali pulang ke menu.
+ IEnumerator Tentang(VisualElement akar){var u=P.ui;IEnumerator Tikus(Vector2 p,bool tekan){var m=new MouseState{position=p};InputSystem.QueueStateEvent(Mouse.current,tekan?m.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left):m);yield return null;yield return null;}
+  u.BukaBab(0);yield return new WaitForSecondsRealtime(.8f);for(int i=0;i<2;i++){yield return Tahan(.06f,Key.Enter);yield return new WaitForSecondsRealtime(.3f);}Cek("Enter memajukan bab Tentang",u.BabKini==2,$"bab {u.BabKini+1}");yield return new WaitForSecondsRealtime(2.2f);
+  var K=Beranda.Ini.Pulau;Vector2 a=Camera.main.WorldToScreenPoint(K.Titik(1)+Vector3.up*.12f);yield return Tikus(a,false);yield return Tikus(a,true);yield return Tikus(a,false);yield return new WaitForSecondsRealtime(1.2f);Cek("klik benda di pulau memilihnya",K.Pilihan==1,$"pilihan {K.Pilihan+1}");
+  a=Camera.main.WorldToScreenPoint(K.transform.position);yield return Tikus(a,true);for(int i=1;i<=20;i++)yield return Tikus(a+Vector2.right*(Screen.width*.013f*i),true);yield return Tikus(a+Vector2.right*(Screen.width*.26f),false);yield return new WaitForSecondsRealtime(.6f);Cek("seret memutar pulau",K.Pilihan!=1,$"pilihan {K.Pilihan+1}");
+  string gagal="";for(int n=0;n<Antarmuka.JumlahBab;n++){u.BukaBab(n);yield return new WaitForSecondsRealtime(.25f);foreach(var b in akar.Query<Button>().ToList().Where(b=>b.parent!=null&&b.parent.ClassListContains("tab")).ToArray()){Antarmuka.Tekan(b);yield return null;}var isi=akar.Q(className:"isibab");if(isi==null||isi.Children().Count(e=>e.enabledSelf)!=1||isi.Query<Label>().ToList().Count(l=>l.text!="")<4)gagal+=$" {n+1}";}Cek("sepuluh bab Tentang terisi",gagal=="",gagal);
+  Antarmuka.Tekan(akar.Q<Button>(className:"kembalibab"));yield return new WaitForSecondsRealtime(.8f);Cek("Kembali pulang ke menu utama",u.DiMenu&&!Beranda.Ini.Pulau);}
+ IEnumerator Start(){while(!P||!P.ui||!P.ui.DiMenu)yield return null;yield return new WaitForSecondsRealtime(2);P.simpan=new();P.setelan.awal=false;P.ui.MenuUtama();yield return new WaitForSecondsRealtime(.6f);yield return Tentang(P.ui.GetComponent<UIDocument>().rootVisualElement);
+  yield return Tahan(.06f,Key.Enter);yield return new WaitForSecondsRealtime(.8f);
+  var akar=P.ui.GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement;string Fokus()=>(akar.focusController.focusedElement as UnityEngine.UIElements.Button)?.text??"-";for(int i=0;i<24&&Fokus()!="Mulai bermain";i++){yield return Tahan(.06f,Key.DownArrow);yield return new WaitForSecondsRealtime(.15f);}Cek("panah bawah sampai Mulai bermain",Fokus()=="Mulai bermain",$"{Fokus()}, sorotan {akar.focusController.focusedElement?.GetType().Name??"kosong"}, jendela aktif {Application.isFocused}");akar.focusController.focusedElement?.Blur();yield return null;yield return Tahan(.06f,Key.DownArrow);yield return new WaitForSecondsRealtime(.15f);Cek("panah menghidupkan sorotan yang hilang",Fokus()!="-",Fokus());for(int i=0;i<24&&Fokus()!="Mulai bermain";i++){yield return Tahan(.06f,Key.DownArrow);yield return new WaitForSecondsRealtime(.15f);}yield return Tahan(.06f,Key.Enter);
+  yield return new WaitForSecondsRealtime(1);yield return Bebas(60);Cek("menu utama sampai bisa berjalan",P.Bebas&&P.misi,P.adegan);if(!P.Bebas){Tutup();yield break;}
+  var t=P.pemain.transform;var a=t.position;var p0=a;float y0=P.pemain.kam.transform.eulerAngles.y;yield return Tahan(1,Key.S);float jalan=(t.position-a).magnitude;Cek("S berjalan",jalan>1,$"{jalan:0.0} m");a=t.position;yield return Tahan(1,Key.W,Key.LeftShift);float lari=(t.position-a).magnitude;Cek("SHIFT+W berlari",lari>jalan,$"{lari:0.0} m");
+  float y=P.pemain.kam.transform.eulerAngles.y;for(int i=0;i<20;i++){InputSystem.QueueStateEvent(Mouse.current,new MouseState{delta=new Vector2(40,0)});yield return null;}InputSystem.QueueStateEvent(Mouse.current,new MouseState());yield return new WaitForSecondsRealtime(.5f);float p=Mathf.Abs(Mathf.DeltaAngle(y,P.pemain.kam.transform.eulerAngles.y));Cek("mouse memutar kamera",p>20,$"{p:0} derajat");
+  float Y()=>P.pemain.kam.transform.eulerAngles.y;float X()=>Mathf.DeltaAngle(0,P.pemain.kam.transform.eulerAngles.x);IEnumerator Geser(){for(int i=0;i<20;i++){InputSystem.QueueStateEvent(Mouse.current,new MouseState{delta=new Vector2(40,0)});yield return null;}InputSystem.QueueStateEvent(Mouse.current,new MouseState());yield return new WaitForSecondsRealtime(.4f);}
+  y=Y();yield return Tahan(.6f,Key.RightArrow);yield return new WaitForSecondsRealtime(.4f);p=Mathf.DeltaAngle(y,Y());Cek("panah kanan memutar kamera ke kanan",p>20,$"{p:0} derajat");y=Y();yield return Tahan(.6f,Key.LeftArrow);yield return new WaitForSecondsRealtime(.4f);p=Mathf.DeltaAngle(y,Y());Cek("panah kiri memutar kamera ke kiri",p<-20,$"{p:0} derajat");
+  y=X();yield return Tahan(.3f,Key.UpArrow);yield return new WaitForSecondsRealtime(.4f);p=X()-y;Cek("panah atas melihat ke atas",p<-6,$"{p:0} derajat");y=X();yield return Tahan(.3f,Key.DownArrow);yield return new WaitForSecondsRealtime(.4f);p=X()-y;Cek("panah bawah melihat ke bawah",p>6,$"{p:0} derajat");
+  P.setelan.lihat=1;y=Y();yield return Geser();p=Mathf.Abs(Mathf.DeltaAngle(y,Y()));Cek("setelan panah saja mengabaikan mouse",p<2,$"{p:0} derajat");
+  P.setelan.lihat=2;P.pemain.Pindah(p0,y0);yield return new WaitForSecondsRealtime(.4f);a=t.position;yield return Tahan(1,Key.DownArrow);jalan=(t.position-a).magnitude;Cek("setelan mouse saja: panah bawah berjalan mundur",jalan>1,$"{jalan:0.0} m");P.setelan.lihat=0;
+  foreach(var(k,n)in new[]{(Key.Tab,"TAB dasbor"),(Key.Q,"Q tas"),(Key.Escape,"ESC jeda")}){yield return Tahan(.06f,k);yield return new WaitForSecondsRealtime(.4f);bool buka=P.ui.Terbuka;yield return Tahan(.06f,Key.Escape);yield return new WaitForSecondsRealtime(.4f);Cek(n+" membuka dan ESC menutup",buka&&P.Bebas);}
+  var naya=Interaksi.Semua.FirstOrDefault(i=>i.label.Contains("Bu Naya"));if(naya){var q=naya.transform;P.pemain.Pindah(q.position+q.forward*1.4f,q.eulerAngles.y+180);yield return new WaitForSecondsRealtime(.4f);yield return Tahan(.06f,Key.E);yield return new WaitForSecondsRealtime(.5f);bool bicara=P.ui.Bicara;yield return Bebas(60);Cek("E berbicara, SPASI melanjutkan",bicara&&P.Bebas);}else Cek("Bu Naya ada",false);
+  P.MulaiMisi(1);yield return new WaitUntil(()=>P.misi&&P.misi.nomor==1&&P.adegan=="KampusUB"&&!P.memuat);yield return new WaitForSecondsRealtime(2);yield return Bebas(60);yield return Tahan(.06f,Key.M);yield return new WaitForSecondsRealtime(.4f);bool peta=P.ui.Terbuka;yield return Tahan(.06f,Key.Escape);yield return new WaitForSecondsRealtime(.4f);Cek("M peta kampus membuka dan ESC menutup",peta&&P.Bebas,P.adegan);
+  int kena=-1,salah=-1;var L=DaftarTes.Koridor;P.StartCoroutine(P.ui.Tes("tes_koridor","Uji papan ketik",L.letak,L.nama,(b,x)=>{kena=b;salah=x;}));yield return new WaitForSecondsRealtime(.6f);
+  yield return Tahan(.5f,Key.RightArrow);yield return Tahan(.06f,Key.Enter);yield return new WaitForSecondsRealtime(.2f);int satu=Tanda();yield return Tahan(.06f,Key.Enter);yield return new WaitForSecondsRealtime(.2f);int nol=Tanda();yield return Tahan(.06f,Key.Enter);yield return Tahan(.06f,Key.Tab);yield return Tahan(.06f,Key.Enter);yield return new WaitForSecondsRealtime(3.4f);
+  Cek("tes tandai lewat papan ketik: tandai, batalkan, selesai",satu==1&&nol==0&&kena+salah==1,$"{satu}, {nol}, {kena+salah}");Tutup();
+  int Tanda()=>akar.Query(className:"cap").ToList().Count(c=>!c.ClassListContains("bidik"));}
+ void Tutup(){Selesai=true;
+#if !UNITY_EDITOR
+  System.IO.File.WriteAllLines(System.IO.Path.Combine(Application.persistentDataPath,"tekan.txt"),C);Application.Quit();
+#endif
+ }
+}}
+#endif

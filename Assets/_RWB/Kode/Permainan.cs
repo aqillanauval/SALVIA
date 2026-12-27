@@ -1,0 +1,53 @@
+using System;using System.Collections;using System.Collections.Generic;using System.Linq;using UnityEngine;using UnityEngine.SceneManagement;using UnityEngine.Rendering.Universal;
+namespace RWB{
+/// Induk permainan: simpanan, adegan, tokoh yang hadir, dan misi yang berjalan. Muncul sendiri di scene mana pun.
+public class Permainan:MonoBehaviour{
+ public static Permainan Ini;public Simpanan simpan;public Setelan setelan;public Antarmuka ui;public Suara suara;public Cuaca cuaca;public Sekitar sekitar;public Pemain pemain;public Misi misi;public readonly Dictionary<string,Tokoh> hadir=new();
+ public bool jeda,diKampus,memuat;public Vector3 aman;public Vector3? tujuanPeta;int sibuk;public string adegan;public DaftarTempat denah;Antarmuka.Tanda tandaTujuan;
+ public static readonly Dictionary<string,string> Nama=new(){["vicent"]="Vicent",["alex"]="Alex",["mika"]="Mika",["luna"]="Luna",["raka"]="Raka",["rendra"]="Pak Rendra",["naya"]="Bu Naya",["bima"]="Bima",["sekar"]="Sekar",["sari"]="Bu Sari",["darto"]="Pak Darto",["reno"]="Reno"};
+ public static readonly string[] JudulMisi={"Hari Pertama","Alarm yang Tak Terdengar","Lift Berhenti","Hari Perbaikan","Semua Sampai di Samantha Krida"};
+ static readonly string[] Tips={"Bertanyalah sebelum membantu, karena setiap orang paling tahu cara dibantu yang pas untuk dirinya.","Alarm yang hanya berbunyi belum tentu sampai ke semua orang. Tambahkan lampu dan pesan tulisan supaya tidak ada yang tertinggal.","Saat lift berhenti, rencana yang disepakati bersama jauh lebih berguna daripada tenaga yang besar.","Satu perbaikan kecil di jalan bisa membuka jalur untuk banyak orang sekaligus.","PetaAkses mengukur jalannya, bukan orangnya. Kalau jalannya sudah betul, lebih banyak orang bisa berangkat sendiri."};
+ public bool Bebas=>pemain&&misi&&!berpindah&&sibuk==0&&!jeda&&!memuat&&!ui.Terbuka&&!ui.Bicara;
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]static void Bersih(){Ini=null;Interaksi.Semua.Clear();}
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Buat(){if(!Ini)new GameObject("Permainan").AddComponent<Permainan>();}
+ void Awake(){Ini=this;DontDestroyOnLoad(gameObject);simpan=Simpanan.Muat();setelan=Simpanan.MuatSetelan();Kendali.Muat(setelan.tombol);Naskah.Muat(Pustaka.Ini.naskah);suara=gameObject.AddComponent<Suara>();cuaca=gameObject.AddComponent<Cuaca>();sekitar=gameObject.AddComponent<Sekitar>();ui=gameObject.AddComponent<Antarmuka>();ui.Bangun();TerapkanMutu();}
+ IEnumerator Start(){ui.TabirLangsung(true);ui.SiapkanHuruf();if(SceneManager.GetActiveScene().name!="KampusUB")yield return SceneManager.LoadSceneAsync("KampusUB");yield return KeMenu(true);}
+ float SkalaDasar=>setelan.mutu switch{0=>.72f,1=>.88f,_=>1};
+ public void TerapkanMutu(){QualitySettings.vSyncCount=1;Application.targetFrameRate=-1;PenyebarSalinan.MutuGlobal=setelan.mutu switch{0=>.5f,1=>.75f,_=>1.25f};if(QualitySettings.renderPipeline is UniversalRenderPipelineAsset r){r.renderScale=SkalaDasar;r.shadowDistance=setelan.mutu switch{0=>50,1=>80,_=>120};r.shadowCascadeCount=setelan.mutu==2?3:2;}}
+ /// Pandangan dari udara butuh bayangan sampai jauh; TerapkanMutu mengembalikannya.
+ public void BayanganJauh(){if(setelan.mutu>0&&QualitySettings.renderPipeline is UniversalRenderPipelineAsset r){r.shadowDistance=360;r.shadowCascadeCount=2;}}
+ public void Kursor(bool y){Cursor.lockState=y?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=y;}
+ // ---- alur
+ /// Hanya satu perpindahan layar pada satu waktu. Tombol yang ditekan selagi layar menggelap diabaikan, jadi dua adegan tidak pernah saling menimpa.
+ bool berpindah;bool BolehPindah()=>!berpindah&&(berpindah=true);
+ public IEnumerator KeMenu(bool pertama=false){if(!BolehPindah())yield break;Hentikan();if(!pertama){yield return ui.Tutup();yield return SceneManager.LoadSceneAsync("KampusUB");}pemain=null;adegan="KampusUB";diKampus=true;hadir.Clear();pemain=null;cuaca.AdeganBaru(true);cuaca.Atur(0,0,false,true);ui.Hud(false);ui.Terapkan();yield return Beranda1(pertama&&Antarmuka.Otomatis==null&&!Uji);}static bool Uji=>Environment.GetCommandLineArgs().Any(a=>a is"-uji"or"-tekan"or"-ukur");
+ IEnumerator Beranda1(bool logo){suara.Musik("tema",.7f);Kursor(true);Beranda.Buat();yield return null;yield return null;berpindah=false;if(logo){yield return ui.PembukaanLogo();yield break;}ui.MenuUtama();yield return ui.Buka(1.1f);}
+ /// Film cerita dari menu, lalu kembali ke menu atau langsung ke misi pertama.
+ public void PutarFilm(bool keMisi=false){if(BolehPindah())StartCoroutine(J());IEnumerator J(){yield return ui.Tutup();ui.TutupLapis();if(Beranda.Ini)Destroy(Beranda.Ini.gameObject);yield return null;yield return Pembuka.Putar();if(keMisi){berpindah=false;MulaiMisi(0);}else yield return Beranda1(false);}}
+ public void Hentikan(){if(misi)Destroy(misi.gameObject);misi=null;sibuk=0;jeda=false;Time.timeScale=1;adegan=null;if(Beranda.Ini)Destroy(Beranda.Ini.gameObject);ui.BersihkanMisi();suara.HentikanLatar();tujuanPeta=null;tandaTujuan=null;}
+ public void MulaiMisi(int n){if(BolehPindah())StartCoroutine(J());IEnumerator J(){string jd=$"<size=30><color=#8ee6da>{(n==3?"Jeda":"Misi "+(n>3?3:n))}</color></size>\n<size=60><b>{JudulMisi[n]}</b></size>";yield return ui.Tutup(jd,.45f,Tips[n]);Hentikan();ui.TabirLangsung(true,jd,Tips[n]);ui.TutupLapis();ui.Hud(true);Kursor(false);simpan.misi=n;simpan.mulai=true;simpan.terbuka=Mathf.Max(simpan.terbuka,n);simpan.Simpan();
+   var g=new GameObject("Misi");DontDestroyOnLoad(g);misi=(Misi)g.AddComponent(n switch{0=>typeof(Misi0),1=>typeof(Misi1),2=>typeof(Misi2),3=>typeof(MisiJeda),_=>typeof(Misi3)});misi.nomor=n;berpindah=false;yield return misi.StartCoroutine(misi.Jalan());}}
+ public void MisiSelesai(int n){simpan.misi=Mathf.Min(n+1,4);simpan.terbuka=Mathf.Max(simpan.terbuka,simpan.misi);simpan.Simpan();if(n>=4){StartCoroutine(KeMenu());return;}var d=DataMini.Semua.FirstOrDefault(x=>x.sebelum==n+1&&simpan.Lab(x.id)==null);if(d!=null&&Antarmuka.Otomatis==null)ui.TawarLab(n+1,d);else MulaiMisi(n+1);}
+ /// ACCESS LAB tidak mengubah kemajuan cerita. lanjut = misi sesudahnya; -1 = kembali ke menu.
+ public void MulaiLab(int lanjut=-1,string saran=null){if(BolehPindah())StartCoroutine(J());IEnumerator J(){const string jd="<size=30><color=#8ee6da>Ruang belajar</color></size>\n<size=60><b>ACCESS LAB</b></size>",tip="Lima teman menunggumu dengan empat belas tantangan. Di sini kamu belajar langsung dari orangnya, bukan dengan berpura-pura menjadi mereka.";RuangLab.Lanjut=lanjut;RuangLab.Saran=saran;yield return ui.Tutup(jd,.45f,tip);Hentikan();ui.TabirLangsung(true,jd,tip);ui.TutupLapis();ui.Hud(true);Kursor(false);var g=new GameObject("Misi");DontDestroyOnLoad(g);misi=g.AddComponent<RuangLab>();misi.nomor=5;berpindah=false;yield return misi.StartCoroutine(misi.Jalan());}}
+ /// Menjalankan interaksi: pemain tidak bisa bergerak sampai selesai.
+ public void Mulai(IEnumerator r){if(sibuk==0&&misi)misi.StartCoroutine(Kunci(r));}
+ public IEnumerator Kunci(IEnumerator r){sibuk++;try{yield return r;}finally{sibuk=Mathf.Max(0,sibuk-1);}}
+ // ---- adegan
+ /// Pindah adegan. titik = nama titik di denah gedung; di kampus isi p langsung.
+ public IEnumerator Masuk(string n,string titik,Action susun,string teks="",Vector3 p=default,float arah=0){memuat=true;if(!ui.TabirPenuh)yield return ui.Tutup(teks);if(QualitySettings.renderPipeline is UniversalRenderPipelineAsset r)r.renderScale=SkalaDasar;ui.CabutSemua();tandaTujuan=null;if(adegan!=n||SceneManager.GetActiveScene().name!=n||pemain||hadir.Count>0){hadir.Clear();pemain=null;yield return SceneManager.LoadSceneAsync(n);yield return Resources.UnloadUnusedAssets();}
+  adegan=n;diKampus=n=="KampusUB";denah=FindAnyObjectByType<Denah>()?.data;cuaca.AdeganBaru(diKampus);if(titik!=null)(p,arah)=Tempat(titik);var v=Instantiate(Pustaka.Ini.Orang("vicent").gameObject);v.name="Vicent";v.AddComponent<CharacterController>();pemain=v.AddComponent<Pemain>();pemain.tokoh=v.GetComponent<Tokoh>();pemain.kam=UnityEngine.Camera.main;pemain.dalamRuang=!diKampus;hadir["vicent"]=pemain.tokoh;Physics.SyncTransforms();pemain.Pindah(p,arah);aman=p;susun?.Invoke();ui.Terapkan();yield return null;yield return null;memuat=false;yield return ui.Buka();}
+ public (Vector3 p,float a) Tempat(string n){foreach(var t in denah.gedung)if(t.nama==n)return(new Vector3(t.letak.x,t.tinggi,t.letak.z),t.arah);Debug.LogError("Titik tidak ada: "+n);return(Vector3.zero,0);}
+ public Tokoh Hadirkan(string id,Vector3 p,float arah,string raut=null){if(!hadir.TryGetValue(id,out var t)||!t){t=Instantiate(Pustaka.Ini.Orang(id));t.name=id;t.gameObject.layer=2;var g=t.gameObject.AddComponent<Penggerak>();g.tokoh=t;hadir[id]=t;var c=t.gameObject.AddComponent<CapsuleCollider>();c.radius=t.Kursi?.36f:.24f;c.height=1.7f;c.center=new(0,.86f,0);}t.gameObject.SetActive(true);t.GetComponent<Penggerak>().Pindah(p,arah);if(raut!=null)t.Ekspresi(raut);return t;}
+ public void Tujuan(string isi,Vector3? di=null){ui.Tujuan(misi?misi.Judul:"",isi);tujuanPeta=di;ui.Cabut(tandaTujuan);tandaTujuan=di is Vector3 p?ui.Pasang(()=>p+Vector3.up*2.1f,"Tujuan","tujuan2","panah",400,true):null;}
+ int cacah,lambat;float jendela;
+ /// Kalau lebih dari 8% gambar dalam sedetik tersendat (di bawah 43 fps), ketajaman turun setahap, paling banyak tiga tahap di tiap tempat.
+ void JagaLancar(){if(memuat){cacah=lambat=0;jendela=-2;return;}float dt=Time.unscaledDeltaTime;if((jendela+=dt)<=0)return;cacah++;if(dt>.023f)lambat++;if(jendela<1)return;if(lambat>cacah*.08f&&QualitySettings.renderPipeline is UniversalRenderPipelineAsset r&&r.renderScale>SkalaDasar-.17f)r.renderScale-=.06f;cacah=lambat=0;jendela=0;}
+ void Update(){JagaLancar();if(tandaTujuan!=null&&pemain&&tujuanPeta is Vector3 p){float d=Vector3.Distance(p,pemain.transform.position);tandaTujuan.teks.text=d<3?"Di sini":$"{Mathf.RoundToInt(d)} m";}
+  if(memuat||berpindah||!misi)return;if(Kendali.Jeda.WasPressedThisFrame()){if(ui.Terbuka&&!jeda&&ui.BisaTutup)ui.TutupLapis();else if(jeda){if(ui.BisaTutup)Lanjut();}else if(!ui.Terbuka)Jeda();}
+  if(!Bebas&&!(ui.Terbuka&&ui.BisaTutup))return;if(Kendali.BukaPeta.WasPressedThisFrame()){if(ui.Terbuka)ui.TutupLapis();else misi.BukaPeta();}else if(Kendali.Dasbor.WasPressedThisFrame()){if(ui.Terbuka)ui.TutupLapis();else ui.Dasbor(0);}else if(Kendali.Tas.WasPressedThisFrame()&&!ui.Terbuka)ui.Dasbor(3);}
+ public void Jeda(){jeda=true;Time.timeScale=0;Kursor(true);ui.MenuJeda();}
+ public void Lanjut(){jeda=false;Time.timeScale=1;Kursor(false);ui.TutupLapis();}
+ void OnApplicationFocus(bool y){if(!y&&misi&&!jeda&&!ui.Terbuka&&Antarmuka.Otomatis==null&&!Application.isEditor)Jeda();}
+}
+}

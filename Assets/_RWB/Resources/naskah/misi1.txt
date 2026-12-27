@@ -1,0 +1,123 @@
+# Misi 1: Alarm yang Tak Terdengar
+== m1.awal
+rendra:tegas| Selamat pagi, Tim. Hari ini kita menguji sirene peringatan dini yang baru. Alatnya sudah terpasang di Gedung F, Gedung G, Perpustakaan, dan Bundaran.
+rendra:| Suaranya terdengar sampai ke jalan raya, jadi saya yakin semua orang akan tahu. Mari kita buktikan.
+bima:semangat| Boleh saya yang menekan tombolnya, Pak? Saya sudah menunggu momen ini dari tadi malam.
+vicent:| Enam orang sudah bersedia jadi penguji dan sekarang mereka ada di tempatnya masing-masing. Aku pantau reaksi mereka dari ponsel.
+
+== m1.uji1
+rendra:Kaget| Lho, ada tiga orang yang sama sekali tidak bereaksi. Apa sirenenya rusak?
+vicent:mikir| Sirenenya baik-baik saja, Pak, bahkan keras sekali. Tapi peringatannya tidak pernah sampai ke Mika, Raka, dan Bu Sari.
+rendra:sadar| Berarti yang bolong itu rencana saya. Tolong temui mereka satu per satu dan tanyakan sebabnya langsung. Saya tidak mau menebak-nebak lagi.
+
+== m1.mika
+|Mika berdiri memandangi jalan dan membelakangimu. Ia belum tahu kamu datang.
+? Bagaimana cara yang baik untuk menyapa Mika?
+- Memanggil namanya sekeras mungkin dari tempatmu berdiri -> m1.mika.keras
+- Berjalan ke depannya sampai ia melihatmu lalu melambaikan tangan -> m1.mika.tepat
+
+== m1.mika.keras
+|Kamu memanggil sampai tiga kali dan orang di seberang jalan ikut menoleh. Mika tetap memandangi jalan.
+sekar:tanya| Sekeras apa pun tidak akan sampai karena Mika Tuli. Coba jalan ke depannya supaya dia bisa melihatmu.
+|Kamu pindah ke depan Mika dan melambaikan tangan, lalu mengetik salam di ponselmu.
+>> keras
+mika:senang| (menulis) Halo! Kamu pasti Vicent yang sering diceritakan Alex. Maaf ya, aku baru melihatmu.
+
+== m1.mika.tepat
+mika:senang| (menulis) Halo! Kamu pasti Vicent yang sering diceritakan Alex. Makasih sudah menyapa dari depan, jadi aku tidak kaget.
+
+== m1.mika2
+vicent:| (mengetik) Barusan sirene bencana berbunyi keras sekali. Apa kamu tahu?
+mika:bingung| (menulis) Serius? Ponselku tidak menampilkan apa-apa dan tidak ada satu lampu pun yang menyala. Dari tadi kukira hari ini biasa saja.
+sekar:| Itulah masalahnya. Selama peringatannya hanya berupa suara, Mika akan selalu jadi orang terakhir yang tahu.
+mika:waspada| (menulis) Padahal aku juga punya kabar penting. Satu jam yang lalu air di sini mulai naik dan sudah kupotret. Aku mau lapor ke tim, tapi hotline kalian cuma menerima telepon.
+|Mika menunjukkan foto papan duga air. Garis airnya sudah naik dua angka sejak pagi.
+? Mika punya informasi penting tetapi tidak punya jalan untuk melapor. Apa yang kamu lakukan?
+- "Aku minta Pak Rendra membuka laporan lewat tulisan sekarang juga." -> m1.mika.buka
+- "Kita selesaikan urusan sirene dulu. Soal hotline kita bahas belakangan." -> m1.mika.nanti
+
+== m1.mika.buka
+>> kanal
+|Kamu menulis pesan ke Pak Rendra dan balasannya datang cepat: "Benar juga. Mulai hari ini tim menerima laporan lewat pesan teks."
+mika:Senang| (menulis) Fotoku langsung terkirim dan sudah dibaca! Baru sekarang rasanya laporanku didengar.
+
+== m1.mika.nanti
+mika:Berpikir| (menulis) Baiklah. Tapi air tidak akan menunggu rapat kalian selesai, lho.
+
+== m1.raka
+raka:bising| ...
+luna:| Raka sedang memakai peredam telinga. Sirene tadi dipasang persis di atas ruangan ini dan kerasnya luar biasa.
+? Raka masih menunduk sambil memegangi peredamnya. Bagaimana kamu mengajaknya bicara?
+- "Kenapa tadi diam saja? Harusnya kamu keluar terus bawa tas terus kumpul di lapangan!" -> m1.raka.banyak
+- Menunggu sampai ia menoleh lalu berkata, "Raka, boleh aku tanya satu hal?" -> m1.raka.tepat
+
+== m1.raka.banyak
+raka:bising| Itu terlalu banyak sekaligus. Tolong satu-satu.
+vicent:| Maaf, Raka. Aku cuma punya satu pertanyaan. Waktu sirene tadi berbunyi, apa artinya buatmu?
+>> banyak
+raka:fokus| Artinya hanya suara yang sangat keras. Aku memasang peredam supaya bisa berpikir lagi. Setelah itu tidak ada petunjuk harus pergi ke mana.
+
+== m1.raka.tepat
+raka:tenang| Boleh. Makasih sudah menunggu.
+vicent:| Waktu sirene tadi berbunyi, apa artinya buatmu?
+raka:fokus| Artinya hanya suara yang sangat keras. Aku memasang peredam supaya bisa berpikir lagi. Setelah itu tidak ada petunjuk harus pergi ke mana.
+
+== m1.raka2
+raka:fokus| Kalau petunjuknya berupa tulisan atau lampu, aku langsung tahu harus berbuat apa. Tapi lampunya jangan berkedip cepat.
+luna:usil| Kalau cuma lampu, nanti giliran aku yang ketinggalan berita. Aku kan netra.
+luna:| Buatku suara itu paling pas. Pesan di ponsel juga bisa karena ada pembaca layar yang membacakannya.
+vicent:mikir| Menarik. Kalian duduk satu meja, tapi membutuhkan peringatan yang berbeda.
+luna:Senang| Makanya jangan pilih salah satu. Pakai saja beberapa cara sekaligus supaya tidak ada yang tertinggal.
+
+== m1.sari
+sari:cerita| Eh, Nak Vicent kok kelihatan kurus? Ini ada nasi bungkus masih hangat. Ambil saja satu.
+vicent:| Makasih, Bu. Nanti aku ambil. Tadi Ibu mendengar sirene?
+sari:khawatir| Sirene apa? Dari pagi yang Ibu dengar cuma suara penggorengan dan anak-anak yang memesan es teh.
+sari:| Sirenenya jauh dari sini dan Ibu tidak memegang ponsel waktu masak. Kalau ada orang yang datang memberi tahu atau ada pengumuman di dekat kantin, Ibu pasti tahu.
+sari:cerita| Teman-teman Ibu yang berjualan juga begitu. Buat kami kabar penting itu datangnya dari mulut ke mulut.
+
+== m1.darto
+darto:teliti| Sirene Bundaran itu saya yang merawat, Mas. Suaranya bagus, tapi dia hidup dari listrik PLN. Begitu PLN mati, ya ikut mati.
+vicent:mikir| Padahal badai sering datang bersama mati lampu. Apa tidak ada cadangannya, Pak?
+darto:| Genset cuma ada di Samantha Krida. Kalau mau aman pilih alat yang memakai baterai karena alat itu tetap jalan biarpun satu kampus gelap.
+
+== m1.alex
+alex:yakin| Sirenenya terdengar jelas sampai sini. Masalahnya, sirene cuma bilang ada bahaya. Dia tidak bilang jalan mana yang masih bisa dilewati kursi rodaku.
+
+== m1.cukup
+rendra:sadar| Jadi selama ini masalahnya bukan di volume suara. Pesan kita cuma punya satu bentuk, sedangkan cara orang menerimanya bermacam-macam.
+rendra:| Kita punya lima poin untuk menambah alat. Susunannya saya serahkan kepadamu, Vicent. Setelah itu kita uji sekali lagi.
+
+== m1.kurang
+rendra:Berpikir| Masih ada yang belum menerima pesan. Coba periksa lagi siapa yang belum terjangkau dan bentuk pesan apa yang bisa mereka pahami.
+
+== m1.padam
+|Tiba-tiba lampu selasar mati. Dengung pendingin ruangan berhenti dan seluruh kampus mendadak sunyi.
+darto:kaget| Waduh, listriknya padam satu kampus!
+rendra:tegas| Jangan panik. Justru inilah ujian yang sebenarnya karena badai besar hampir selalu datang bersama listrik padam. Siapa saja yang masih bisa kita jangkau sekarang?
+
+== m1.padam.gagal
+vicent:panik| Gawat. Alat yang memakai listrik ikut mati dan sebagian orang tidak menerima apa-apa lagi.
+rendra:| Syukurlah ketahuannya sekarang dan bukan saat kejadian sungguhan. Ayo kita tata ulang alatnya.
+
+== m1.padam.lulus
+vicent:lega| Berhasil! Pesannya tetap sampai ke semua orang, bahkan ke yang tidak memegang ponsel.
+
+== m1.akhir
+rendra:bangga| Enam orang menerima pesan dengan caranya masing-masing dan semuanya terjadi tanpa listrik. Saya bangga dengan tim ini.
+mika:senang| (menulis) Tolong dicatat, kali ini aku tahu lebih dulu daripada Alex!
+sekar:ceria| Dia sudah menunggu bertahun-tahun untuk menulis kalimat itu.
+alex:ngakak| Baiklah, skornya satu kosong. Tunggu pembalasanku minggu depan.
+
+== m1.kanal2
+vicent:mikir| Ada satu lagi yang mengganjal, Pak. Tadi Mika melihat air naik, tapi tidak bisa melapor karena hotline kita hanya menerima telepon.
+? Apa usulmu untuk hotline tim?
+- "Kita buka nomor pesan teks hari ini juga supaya semua orang bisa melapor." -> m1.kanal2.buka
+- "Untuk sementara biar Sekar yang menelepon mewakili Mika." -> m1.kanal2.nanti
+
+== m1.kanal2.buka
+>> kanal
+rendra:sadar| Setuju. Mulai hari ini siapa pun boleh melapor lewat tulisan dan saya sendiri yang akan membacanya.
+
+== m1.kanal2.nanti
+sekar:tanya| Aku mau saja membantu. Tapi kalau airnya naik waktu aku tidak bersama Mika, dia harus melapor ke siapa?

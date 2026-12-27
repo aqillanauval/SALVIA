@@ -1,0 +1,77 @@
+# Alasan orang berhenti di depan hambatan
+== h.Undakan
+|Undakan di sini terlalu tinggi untuk dilewati.
+== h.Dahan
+|Ada dahan tumbang yang menutup seluruh jalan.
+== h.Sempit
+|Jalan ini terlalu sempit untuk dilewati.
+== h.Air
+|Genangannya terlalu dalam untuk dilewati dengan aman.
+== h.Gelap
+|Jalan ini gelap gulita. Kamu perlu cahaya atau pemandu yang hafal jalurnya.
+== h.alex.Undakan
+alex:tegas| Berhenti dulu. Rodaku tidak bisa naik undakan setinggi ini. Kita perlu memasang ramp atau mencari jalan lain.
+== h.alex.Dahan
+alex:| Dahan ini menutup seluruh trotoar. Aku baru bisa lewat kalau sudah ada yang menyingkirkannya.
+== h.alex.Sempit
+alex:tegas| Lebarnya cuma 80 sentimeter, sedangkan kursiku butuh 92. Harus ada yang digeser dulu.
+== h.alex.Air
+alex:| Airnya sudah lebih dari sepuluh sentimeter. Lubang di bawahnya tidak kelihatan dan rodaku bisa tergelincir.
+== h.alex.Gelap
+alex:Berpikir| Di sini gelap total. Kita perlu lampu darurat atau minta Luna menemani karena dia hafal jalur ini.
+== h.alex.KursiEvakuasi
+alex:tegas| Untuk turun tangga aku perlu kursi evakuasi dan penolong yang sudah dilatih. Keduanya harus ada.
+== h.alex.AnakTangga
+alex:| Di pintu depan ada lima anak tangga, jadi aku keluar lewat ramp samping saja.
+== h.alex.Motor
+alex:tegas| Ramp-nya tertutup motor. Tolong pindahkan dulu supaya aku bisa keluar.
+== h.sari.Undakan
+sari:khawatir| Trotoarnya tinggi sekali, Nak. Alat jalan Ibu tidak bisa naik ke situ.
+== h.sari.Dahan
+sari:khawatir| Aduh, dahannya melintang di tengah jalan. Ibu tidak sanggup melangkahinya.
+== h.sari.Air
+sari:khawatir| Airnya sudah dalam, Nak. Ibu takut terperosok ke lubang yang tidak kelihatan.
+== h.sari.Gelap
+sari:khawatir| Kalau segelap ini Ibu tidak berani lewat.
+== h.luna.Air
+luna:menyimak| Dari bunyinya air ini lebih dalam dari mata kaki. Sebaiknya kita cari jalan lain.
+== h.luna.Pegangan
+luna:menyimak| Pegangan di tangga ini putus. Kalau mau lewat sini, aku perlu memegang lenganmu.
+== h.mika.Air
+mika:waspada| (menulis) Genangannya terlalu dalam dan arusnya kelihatan kuat. Kita cari jalan lain, yuk.
+== h.mika.Gelap
+mika:bingung| (menulis) Di sini gelap sekali. Aku tidak bisa melihat jalan dan tidak bisa membaca tulisanmu.
+== h.Loker
+|Sebuah loker roboh dan menutup jalan masuk ke Tangga Timur.
+== h.Ditutup
+|Tangga Timur sudah ditutup sejak gempa susulan.
+== h.KursiEvakuasi
+|Tangga ini perlu kursi evakuasi dan penolong yang sudah terlatih.
+== s.alex.Undakan
+alex:| Aku belum bisa berangkat karena trotoar Jalan Samantha Krida masih punya undakan 14 sentimeter.
+== s.alex.Dahan
+alex:| Aku belum bisa berangkat karena dahannya masih menutup trotoar.
+== s.alex.Sempit
+alex:| Aku belum bisa berangkat. Jalur belakang lebarnya masih 80 sentimeter dan kursiku butuh 92.
+== s.alex.Air
+alex:| Aku belum bisa berangkat karena air di jalurku sudah lebih dari sepuluh sentimeter.
+== s.alex.Gelap
+alex:| Aku belum bisa berangkat karena jalur belakang masih gelap total.
+== s.luna.TanpaTepi
+luna:| Hampir bisa. Jalur Bundaran tidak punya tepi yang bisa kuraba, jadi di ruas itu aku perlu teman.
+== s.luna.Air
+luna:| Aku belum bisa berangkat karena genangan di jalanku sudah dalam.
+== s.mika.Air
+mika:waspada| (menulis) Aku belum bisa berangkat karena genangan di jalanku terlalu dalam.
+== s.mika.Gelap
+mika:bingung| (menulis) Jalur belakang masih gelap dan aku tidak bisa melihat apa-apa.
+== s.sari.Undakan
+sari:| Belum bisa, Nak. Trotoarnya masih terlalu tinggi untuk alat jalan Ibu.
+== s.sari.Dahan
+sari:| Belum bisa, Nak. Dahannya masih melintang di jalan.
+== s.sari.Air
+sari:| Belum bisa, Nak. Genangannya masih terlalu dalam.
+== s.jauh
+|Rute ini terlalu jauh kalau sendirian. Perlu teman di sebagian jalan.
+== s.alex.KursiEvakuasi
+alex:| Aku tidak bisa turun tangga sendiri. Aku perlu kursi evakuasi dan dua penolong.

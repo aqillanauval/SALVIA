@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><body><script>
+const Q=new URLSearchParams(location.search);const L=m=>fetch('/log?n='+Q.get('a'),{method:'POST',body:String(m)});
+onerror=(m,s,l,c)=>L('ERR '+m+' '+s+':'+l+':'+c);onunhandledrejection=e=>L('REJ '+(e.reason?.stack||e.reason));
+</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="ekspor.js"></script>

@@ -1,0 +1,24 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+Screenshots/
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.blend1
+.DS_Store
+__pycache__/
+Alat/blender/kerja/*.exr
+# Foto tim tidak dibagikan di repo publik sebelum semua anggotanya setuju
+Assets/_RWB/Gambar/tim*

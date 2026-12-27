@@ -1,0 +1,675 @@
+# ACCESS LAB: ruang belajar di antara misi.
+# Setiap tokoh bercerita tentang caranya sendiri, bukan mewakili semua orang di kelompoknya.
+# ">> benar" menandai jawaban yang tepat untuk pertanyaan keputusan.
+== lab.sambut
+naya:Senang| Selamat datang di ACCESS LAB, Vicent. Lima temanmu sudah menyiapkan empat belas tantangan dan mereka semua yakin tantangannya paling seru.
+naya:| Ada satu aturan di sini. Kita tidak berpura-pura menjadi orang lain. Kita mendengarkan ceritanya langsung lalu mencari solusinya bersama-sama.
+vicent:lega| Boleh mulai dari siapa saja, Bu?
+naya:menenangkan| Boleh. Setiap tantangan yang berhasil memberimu satu bintang, dan tiap teman menyimpan satu lencana untukmu. Lencananya nanti dipajang di meja bundar itu.
+
+== lab.lagi
+naya:Senang| Kamu kembali lagi, bagus sekali. Tantangan yang sudah selesai boleh diulang dan hanya nilai terbaikmu yang disimpan.
+
+== lab.penuh
+naya:haru| Kelima lencananya sudah lengkap. Coba lihat mejanya, sekarang ruangan ini benar-benar terasa hidup.
+naya:| Ibu titip satu pesan. Yang kamu pelajari tadi adalah cara lima orang. Orang keenam yang kamu temui mungkin punya cara yang sama sekali berbeda.
+vicent:lega| Berarti aku tetap harus bertanya dulu kepada orangnya.
+naya:Senang| Nah, itu lencana keenammu. Sayangnya yang itu tidak bisa dipajang.
+
+== lab.bintang
+naya:haru| Empat belas bintang dan tidak ada yang terlewat. Pak Rendra sampai bertanya apakah kamu tidur di ruangan ini.
+vicent:Tertawa| Hampir, Bu. Kursi beanbag Raka enak sekali.
+naya:menenangkan| Sekarang bawa semuanya keluar dari ruangan ini. Kampus yang sebenarnya jauh lebih luas daripada maket di meja itu.
+
+# ---------------- LUNA
+== lab.luna.kenal
+luna:usil| Sebentar, jangan bicara dulu. Itu bunyi sepatu yang belum pernah masuk ke sini.
+vicent:Tertawa| Tebakanmu benar. Aku Vicent dari FILKOM.
+luna:Senang| Aku Luna dari Fakultas Ilmu Budaya. Aku netra dan aku mengenal kampus ini lewat telinga, tongkat, dan ujung jari.
+luna:usil| Di stasiunku kamu akan membuat gedung yang bisa bercerita kepadaku. Mau mulai dari mana?
+
+== lab.luna.lagi
+luna:usil| Sepatu yang sama datang lagi. Aku senang, berarti kemarin kamu tidak kapok.
+
+== lab.luna.lencana
+luna:Senang| Ini lencana Braille Explorer untukmu. Titik-titiknya sudah kuraba sendiri dan dijamin tidak terbalik.
+
+== lab.braille.kenal
+luna:| Papan raksasa di dinding ini sebenarnya satu huruf Braille. Ukuran aslinya hanya seujung jari dan dibaca dengan cara diraba.
+vicent:mikir| Berarti belajar lewat layar saja belum membuatku bisa membacanya?
+luna:usil| Belum. Tetapi kamu akan tahu kalau ada label yang terpasang terbalik, dan percayalah, itu sering terjadi.
+
+== lab.braille.k1
+luna:| Sekarang pertanyaan sungguhan. Tangga Gedung F akan dipasangi label Braille yang menunjukkan nomor lantai.
+? Di mana kamu memasang labelnya?
+- Di dinding setinggi mata orang berdiri -> lab.braille.k1b
+- Di kedua ujung pegangan tangga -> lab.braille.k1a
+- Di papan denah di lobi saja -> lab.braille.k1c
+
+== lab.braille.k1a
+>> benar
+luna:Senang| Pas sekali. Tanganku memang sudah memegang pegangan itu, jadi aku tahu sedang di lantai berapa tanpa harus mencari-cari.
+
+== lab.braille.k1b
+luna:protes| Berarti aku harus meraba seluruh dinding dulu? Pasang saja di tempat yang pasti kupegang, yaitu ujung pegangan tangga.
+
+== lab.braille.k1c
+luna:menyimak| Saat di lobi aku belum membutuhkannya. Aku butuh tahu nomor lantai ketika tanganku sudah di pegangan tangga.
+
+== lab.braille.k2
+luna:| Satu lagi. Panitia bilang semua petunjuk sudah diberi Braille, jadi urusannya sudah beres.
+? Apa jawabanmu kepada panitia?
+- "Betul, Braille sudah cukup untuk semua orang netra." -> lab.braille.k2b
+- "Kalau begitu Braille-nya kita perbesar saja." -> lab.braille.k2c
+- "Belum tentu semua orang netra membaca Braille. Kita tambahkan suara dan penanda lantai." -> lab.braille.k2a
+
+== lab.braille.k2a
+>> benar
+luna:Senang| Setuju. Temanku yang kehilangan penglihatan saat dewasa lebih suka memakai suara. Aku sendiri memakai dua-duanya.
+
+== lab.braille.k2b
+luna:menyimak| Tidak semua. Ada yang lebih nyaman memakai pembaca layar atau rekaman suara, jadi tanyakan dulu kepada orangnya.
+
+== lab.braille.k2c
+luna:usil| Kalau diperbesar aku malah tidak bisa membacanya karena jariku hanya segini. Yang kurang itu pilihan lain, seperti suara dan penanda di lantai.
+
+== lab.braille.selesai
+luna:Senang| Kamu cepat belajar. Oh ya, ujung pegangan Tangga Barat sudah ada labelnya. Kabari aku kalau suatu hari ada yang copot.
+
+== lab.kompas.kenal
+luna:usil| Orang sering mengira telingaku punya kekuatan super. Padahal aku hanya sudah lama berlatih memperhatikan bunyi.
+luna:| Di maket ini ada lobi dengan delapan sumber bunyi. Kamu akan belajar menebak arahnya lalu mengubahnya menjadi petunjuk jalan yang berguna.
+vicent:mikir| Kalau suaraku sedang dimatikan bagaimana?
+luna:Senang| Tenang, ada batang penunjuk yang isinya sama. Permainan tentang akses masa tidak aksesibel?
+
+== lab.kompas.k1
+luna:| Kampus mau memasang pengumuman suara otomatis di semua lantai. Pengumumannya diputar terus-menerus dan cukup keras.
+? Apa saranmu?
+- Putar lebih keras lagi supaya terdengar sampai ujung -> lab.kompas.k1b
+- Bunyikan singkat di titik yang penting saja, misalnya di depan lift dan tangga -> lab.kompas.k1a
+- Putar musik di sela pengumuman supaya tidak sepi -> lab.kompas.k1c
+
+== lab.kompas.k1a
+>> benar
+luna:Senang| Itu yang kubutuhkan. Bunyi singkat di tempat yang tetap jauh lebih mudah kuikuti daripada suara yang tidak pernah berhenti.
+
+== lab.kompas.k1b
+luna:protes| Kalau sekeras itu aku tidak bisa mendengar langkah orang dan bunyi lift. Raka juga pasti langsung kabur dari gedung.
+
+== lab.kompas.k1c
+luna:menyimak| Musiknya menutupi bunyi yang kupakai sebagai patokan. Sepi itu bukan masalah, justru membantuku.
+
+== lab.kompas.k2
+luna:| Bayangkan kamu berjalan bersamaku saat listrik padam. Lorongnya penuh orang dan semuanya berteriak.
+? Apa yang kamu lakukan?
+- Menawarkan lenganmu lalu menyebutkan apa yang ada di depan -> lab.kompas.k2a
+- Menyebutkan arahnya dari seberang lorong dengan suara keras -> lab.kompas.k2b
+- Memegang tongkatku dan menariknya ke arah yang benar -> lab.kompas.k2c
+
+== lab.kompas.k2a
+>> benar
+luna:Senang| Aku pegang lenganmu dan kamu yang bercerita. Saat telingaku penuh, cara itu paling enak.
+
+== lab.kompas.k2b
+luna:protes| Petunjukmu benar, tetapi tenggelam di antara teriakan yang lain. Mendekatlah dan tawarkan lenganmu.
+
+== lab.kompas.k2c
+luna:menyimak| Jangan tongkatnya, ya. Itu seperti orang lain memegang matamu lalu memutarnya. Tawarkan saja lenganmu.
+
+== lab.kompas.selesai
+luna:usil| Lumayan juga telingamu. Lain kali kita coba di kantin jam dua belas, itu tingkat yang paling sulit.
+
+== lab.navigasi.kenal
+luna:| Bulan lalu aku tersesat di gedung yang katanya ramah disabilitas. Ubin pemandunya mengantarku tepat ke depan tiang.
+vicent:mikir| Ke depan tiang? Siapa yang memasangnya?
+luna:usil| Orang yang tidak pernah mencobanya sambil menutup buku gambar. Sekarang giliranmu menata gedungnya dan aku yang berjalan di dalamnya.
+
+== lab.navigasi.k1
+luna:| Ada kabar baru. Mulai besok jalur pemandu di lobi akan dipakai untuk memajang motor hadiah undian selama seminggu.
+? Apa yang kamu lakukan?
+- Meminta panitia memindahkan motornya ke luar jalur -> lab.navigasi.k1a
+- Memasang tulisan "maaf, jalur dipakai sementara" -> lab.navigasi.k1b
+- Memasang pagar plastik di sekeliling motornya -> lab.navigasi.k1c
+
+== lab.navigasi.k1a
+>> benar
+luna:Senang| Terima kasih. Hadiahnya tetap menarik walau digeser dua meter, dan lututku selamat.
+
+== lab.navigasi.k1b
+luna:usil| Aku akan menemukan tulisannya setelah menabrak motornya. Pindahkan motornya saja, ya.
+
+== lab.navigasi.k1c
+luna:protes| Tongkatku memang akan menemukan pagarnya. Tetapi jalurku tetap terputus dan aku tidak tahu harus memutar ke mana.
+
+== lab.navigasi.k2
+luna:| Gedung baru sudah siap dan kampus ingin tahu apakah petunjuknya bagus.
+? Bagaimana cara terbaik mengujinya?
+- Mengajak beberapa orang netra mencobanya sebelum gedung dibuka -> lab.navigasi.k2a
+- Mencocokkannya dengan gambar di buku panduan -> lab.navigasi.k2b
+- Membuka gedungnya dulu lalu menyediakan kotak saran -> lab.navigasi.k2c
+
+== lab.navigasi.k2a
+>> benar
+luna:Senang| Undang aku dan beberapa temanku. Caraku memakai tongkat belum tentu sama dengan cara mereka.
+
+== lab.navigasi.k2b
+luna:menyimak| Buku panduan itu awal yang bagus. Tiang yang kuceritakan tadi juga tidak ada di gambarnya, jadi tetap harus dicoba orangnya.
+
+== lab.navigasi.k2c
+luna:protes| Yang menulis saran biasanya sudah telanjur menabrak. Ajak kami sebelum pintunya dibuka.
+
+== lab.navigasi.selesai
+luna:Senang| Kalau semua gedung ditata sepertimu, aku bisa datang terlambat karena kesiangan dan bukan karena tersesat.
+
+# ---------------- MIKA
+== lab.mika.kenal
+mika:senang| (menulis) Halo! Aku Mika dari Teknik Komputer. Aku Tuli dan aku mengobrol lewat isyarat atau tulisan.
+vicent:lega| Aku belum bisa bahasa isyarat. Boleh aku mengetik di ponsel?
+mika:Senang| (menulis) Boleh sekali. Di stasiunku semua pesan harus bisa dilihat, jadi suaramu boleh istirahat dulu.
+
+== lab.mika.lagi
+mika:senang| (menulis) Kamu datang lagi! Kali ini aku melihatmu dari pintu, jadi tidak perlu melambai sampai pegal.
+
+== lab.mika.lencana
+mika:Senang| (menulis) Ini lencana Visual Communicator untukmu. Warnanya jingga supaya terlihat dari jauh, tentu saja.
+
+== lab.isyarat.kenal
+mika:| (menulis) Kita mulai dari cara mengajakku bicara, lalu masuk ke cara kerja bahasaku.
+vicent:mikir| Berarti nanti aku langsung menirukan isyarat tanganmu?
+mika:waspada| (menulis) Di sini aku memperagakan raut, gerak kepala, dan susunan kalimatnya. Untuk gerak tangannya, kamu akan kuantar ke video penutur Tuli di glosarium Pusbisindo.
+mika:Senang| (menulis) Gerakan yang ditiru setengah ingat bisa punya arti lain. Temanku pernah bermaksud memuji masakan ibuku dan hasilnya kami tertawa sampai sore.
+
+== lab.isyarat.k1
+mika:Berpikir| (menulis) Panitia mau memutar video BISINDO di layar evakuasi kampus. Videonya bagus, tetapi direkam di kota lain.
+? Apa saranmu?
+- Minta beberapa teman Tuli di Malang menontonnya dulu, lalu perbaiki bagian yang tidak umum di sini. -> lab.isyarat.k1a
+- Langsung diputar, karena BISINDO sama di seluruh Indonesia. -> lab.isyarat.k1b
+- Ganti dengan video SIBI supaya seragam. -> lab.isyarat.k1c
+
+== lab.isyarat.k1a
+>> benar
+mika:Senang| (menulis) Setuju. BISINDO punya ragam di tiap daerah, dan yang paling tahu apakah videonya jelas adalah orang yang akan memakainya.
+
+== lab.isyarat.k1b
+mika:bingung| (menulis) Kosakatanya bisa berbeda antardaerah. Sebaiknya teman Tuli di Malang memeriksanya sebelum videonya dipakai saat keadaan darurat.
+
+== lab.isyarat.k1c
+mika:waspada| (menulis) SIBI disusun untuk pengajaran di sekolah, sedangkan sehari-hari aku memakai BISINDO. Seragam belum tentu berarti dipahami.
+
+== lab.isyarat.k2
+mika:| (menulis) Di latihan nanti, Reno bertugas menyampaikan perintah evakuasi kepadaku. Ia baru hafal dua isyarat.
+? Apa yang sebaiknya Reno siapkan?
+- Memakai dua isyarat itu saja supaya cepat. -> lab.isyarat.k2b
+- Menulis pesan lengkapnya, lalu memakai isyarat dan raut wajah sebagai penegas. -> lab.isyarat.k2a
+- Menunggu sampai ada juru bahasa. -> lab.isyarat.k2c
+
+== lab.isyarat.k2a
+>> benar
+mika:Senang| (menulis) Itu paling aman. Tulisannya membawa isi pesan, sedangkan rautnya memberi tahu aku seberapa genting keadaannya.
+
+== lab.isyarat.k2b
+mika:bingung| (menulis) Dua isyarat belum bisa menjelaskan ada apa dan lewat mana aku harus keluar. Tulis juga pesan lengkapnya.
+
+== lab.isyarat.k2c
+mika:waspada| (menulis) Kalau ada juru bahasa tentu bagus, tetapi evakuasi tidak menunggu. Tulisan di ponsel sudah bisa dipakai sekarang juga.
+
+== lab.isyarat.selesai
+mika:senang| (menulis) Sekarang kamu tahu kenapa aku selalu melihat wajah orang. Carilah satu istilah lagi di glosarium, lalu peragakan di depanku besok.
+
+== lab.pesan.kenal
+mika:senang| (menulis) Kemarin Bima mengirim pesan yang isinya hanya "GAWAT". Aku berlari ke lantai satu dan ternyata bakso di kantin habis.
+vicent:Tertawa| Buat Bima itu memang gawat.
+mika:Berpikir| (menulis) Karena itu di permainan ini aku akan menjalankan pesanmu persis seperti yang tertulis. Jadi menulislah dengan lengkap.
+
+== lab.pesan.k1
+mika:| (menulis) Kamu mau mengabari semua orang di gedung bahwa keadaan sudah aman.
+? Bagaimana kamu menyampaikannya?
+- Lewat pengeras suara, layar di lorong, dan grup obrolan sekaligus -> lab.pesan.k1a
+- Lewat pengeras suara karena paling cepat -> lab.pesan.k1b
+- Lewat grup obrolan karena semua orang punya ponsel -> lab.pesan.k1c
+
+== lab.pesan.k1a
+>> benar
+mika:Senang| (menulis) Tepat. Dengan tiga cara sekaligus, kabarnya tetap sampai walau satu cara gagal.
+
+== lab.pesan.k1b
+mika:bingung| (menulis) Semua orang kembali ke kelas dan aku masih menunggu di lapangan sendirian. Tambahkan cara yang bisa dilihat, ya.
+
+== lab.pesan.k1c
+mika:Berpikir| (menulis) Bu Sari tidak membawa ponsel dan baterai Bima selalu habis. Jangan bergantung pada satu cara saja.
+
+== lab.pesan.k2
+mika:| (menulis) Kita sedang rapat berlima dan semua orang berbicara bersamaan. Aku ingin ikut memutuskan.
+? Apa yang kamu lakukan sebagai pemimpin rapat?
+- Merangkum hasilnya untukku setelah rapat selesai -> lab.pesan.k2b
+- Meminta semua orang bicara bergantian dan menampilkan catatannya di layar -> lab.pesan.k2a
+- Meminta aku duduk paling depan supaya bisa membaca gerak bibir -> lab.pesan.k2c
+
+== lab.pesan.k2a
+>> benar
+mika:Senang| (menulis) Dengan begitu aku bisa menyela sebelum kalian memutuskan hal yang aneh.
+
+== lab.pesan.k2b
+mika:waspada| (menulis) Setelah rapat selesai keputusannya sudah jadi. Aku ingin ikut memutuskan, bukan hanya menerima kabarnya.
+
+== lab.pesan.k2c
+mika:bingung| (menulis) Gerak bibir sangat mudah tertukar dan aku tidak bisa melihat lima mulut sekaligus. Tampilkan catatannya saja.
+
+== lab.pesan.selesai
+mika:senang| (menulis) Aku akan mengajari Bima memakai rumusmu: bahaya, lokasi, tindakan, waktu, dan nama pengirimnya. Baksonya boleh disebut paling akhir.
+
+== lab.tanda.kenal
+mika:waspada| (menulis) Semester lalu alarm di lab berbunyi dan semua orang keluar. Aku baru sadar setelah ruangan kosong dan mengira kuliahnya bubar.
+vicent:mikir| Tidak ada tanda apa pun yang bisa kamu lihat?
+mika:Berpikir| (menulis) Ada poster kecil di balik pot. Ayo kita rancang yang lebih baik, lalu aku akan mengujinya habis-habisan.
+
+== lab.tanda.k1
+mika:| (menulis) Teknisi mengusulkan lampu yang berkedip lima kali per detik. Supaya tidak mengganggu, lampunya hanya menyala selama tiga detik.
+? Apa jawabanmu?
+- "Boleh, tiga detik terlalu singkat untuk berbahaya." -> lab.tanda.k1b
+- "Turunkan jadi satu sampai dua kali per detik, lalu biarkan menyala selama alarm berbunyi." -> lab.tanda.k1a
+- "Buat lampunya menyala terus tanpa berkedip." -> lab.tanda.k1c
+
+== lab.tanda.k1a
+>> benar
+mika:Senang| (menulis) Betul. Tanda yang menolong satu orang jangan sampai membahayakan orang lain.
+
+== lab.tanda.k1b
+mika:waspada| (menulis) Lima kali per detik sudah melewati batas, sesingkat apa pun. Lagi pula tiga detik bisa lewat begitu saja saat aku sedang menunduk.
+
+== lab.tanda.k1c
+mika:bingung| (menulis) Lampu yang menyala diam mudah kukira lampu lorong biasa. Kedip yang pelan itulah yang menarik perhatianku.
+
+== lab.tanda.k2
+mika:| (menulis) Lampu tandanya sudah terpasang di semua lorong. Kapan kamu tahu alat ini benar-benar siap?
+? Apa yang kamu lakukan?
+- Ikut mencobanya saat latihan evakuasi bersama teman-teman Tuli -> lab.tanda.k2a
+- Percaya karena alatnya sudah lulus uji di pabrik -> lab.tanda.k2b
+- Menyalakannya sebentar dari ruang teknisi -> lab.tanda.k2c
+
+== lab.tanda.k2a
+>> benar
+mika:Senang| (menulis) Ajak aku. Aku akan sengaja duduk di tempat yang paling sulit supaya kita tahu lampunya terlihat atau tidak.
+
+== lab.tanda.k2b
+mika:Berpikir| (menulis) Pabriknya tidak tahu ada pot sebesar itu di lorong kita. Kita harus mencobanya di sini bersama orang yang akan memakainya.
+
+== lab.tanda.k2c
+mika:bingung| (menulis) Dari ruang teknisi semuanya pasti terlihat menyala. Yang penting apakah aku melihatnya dari mejaku.
+
+== lab.tanda.selesai
+mika:senang| (menulis) Tandamu sudah lolos ujianku. Sekarang tinggal meyakinkan kampus supaya potnya digeser.
+
+# ---------------- ALEX
+== lab.alex.kenal
+alex:Senang| Akhirnya datang juga orang yang bisa kusuruh-suruh. Aku Alex dari Sistem Informasi dan di sini jabatanku kepala penguji.
+vicent:Tertawa| Yang diuji apanya?
+alex:yakin| Semua yang kamu buat. Kalau hasilnya jelek aku akan bilang jelek, karena roda kursiku tidak bisa berbohong.
+
+== lab.alex.lagi
+alex:yakin| Kepala penguji masih di tempat. Kursiku sudah hangat dan komentarku sudah kuasah.
+
+== lab.alex.lencana
+alex:Senang| Lencana Access Architect resmi jadi milikmu. Mulai sekarang kamu pasti gatal setiap kali melihat undakan.
+
+== lab.ramp.kenal
+alex:tegas| Ramp yang salah lebih berbahaya daripada tidak ada ramp. Orang mengira bisa dipakai, lalu baru sadar saat sudah di tengah.
+vicent:mikir| Memangnya ada ramp yang seperti itu?
+alex:yakin| Banyak. Ada yang lebih cocok jadi perosotan. Nah, sekarang kamu yang merancang dan aku yang mencobanya.
+
+== lab.ramp.k1
+alex:| Dana kampus tahun ini hanya cukup untuk satu perbaikan.
+? Mana yang kamu dahulukan?
+- Ramp kedua di pintu belakang yang jarang dibuka -> lab.ramp.k1b
+- Undakan 14 cm di pintu utama yang dipakai semua orang -> lab.ramp.k1a
+- Pegangan tambahan di ramp lama yang sudah landai -> lab.ramp.k1c
+
+== lab.ramp.k1a
+>> benar
+alex:yakin| Setuju. Sekali dibenarkan langsung terpakai oleh aku, Bu Sari, orang yang membawa troli, sampai kurir galon.
+
+== lab.ramp.k1b
+alex:tegas| Aku tidak mau selamanya masuk lewat belakang seperti paket kiriman. Benahi dulu pintu yang dipakai semua orang.
+
+== lab.ramp.k1c
+alex:Berpikir| Ramp lamanya jadi lebih nyaman, itu benar. Tetapi di pintu utama aku tetap berhenti karena undakannya masih di sana.
+
+== lab.ramp.k2
+alex:| Tukangnya bilang ramp 1 banding 8 lebih hemat tempat. Katanya, orang yang memakai kursi roda tinggal didorong saja.
+? Apa jawabanmu?
+- "Tetap 1 banding 12. Kalau tempatnya kurang, rampnya dibelokkan dan diberi bordes." -> lab.ramp.k2a
+- "Boleh, asal ada petugas yang selalu siap mendorong." -> lab.ramp.k2b
+- "Boleh, asal permukaannya dibuat kesat." -> lab.ramp.k2c
+
+== lab.ramp.k2a
+>> benar
+alex:Senang| Itu jawaban seorang perancang. Ramp yang berbelok muat di tempat sempit dan aku tetap bisa naik sendiri.
+
+== lab.ramp.k2b
+alex:tegas| Petugasnya juga makan siang dan pulang. Aku mau masuk gedung kapan saja tanpa menunggu orang.
+
+== lab.ramp.k2c
+alex:Berpikir| Permukaan yang kesat mencegah selip, tetapi tanjakannya tetap sama curamnya. Kursiku masih bisa terguling ke belakang.
+
+== lab.ramp.selesai
+alex:Senang| Aku naik tanpa mengeluarkan satu pun kata kasar. Untuk ukuran penguji sepertiku, itu pujian tertinggi.
+
+== lab.rute.kenal
+alex:Berpikir| Aplikasi peta bilang aku sampai ke Balai dalam lima menit. Aplikasinya lupa memberi tahu ada empat anak tangga di tengah jalan.
+vicent:mikir| Lalu kamu lewat mana?
+alex:yakin| Aku memutar sambil mengomel. Di maket ini kamu yang memilih jalannya, dan aku akan mengomel kalau kamu salah.
+
+== lab.rute.k1
+alex:| Kamu membuat peta jalur untuk mahasiswa baru yang memakai kursi roda.
+? Keterangan apa yang paling perlu ada di petamu?
+- Undakan, lebar jalan, kemiringan, dan letak pintu yang bisa dibuka sendiri -> lab.rute.k1a
+- Waktu tempuh tercepat saja -> lab.rute.k1b
+- Daftar gedung yang sudah punya ramp -> lab.rute.k1c
+
+== lab.rute.k1a
+>> benar
+alex:Senang| Dengan peta itu aku bisa merencanakan hariku sendiri. Aku tidak perlu menelepon siapa pun untuk bertanya apakah ada tangga.
+
+== lab.rute.k1b
+alex:Berpikir| Tercepat untuk siapa? Kalau di tengahnya ada tangga, waktu tempuhku jadi tidak terhingga.
+
+== lab.rute.k1c
+alex:Berpikir| Punya ramp belum tentu landai, dan jalan menuju ke sana belum tentu bisa kulalui. Tuliskan juga ukurannya.
+
+== lab.rute.k2
+alex:| Jalur biasa kita tertutup pohon tumbang dan rapat dimulai sepuluh menit lagi.
+? Apa yang kamu lakukan?
+- Meminta aku menunggu di bawah sampai rapatnya selesai -> lab.rute.k2b
+- Mencari jalur lain bersamaku dan mengabari tim supaya rapatnya menunggu atau pindah -> lab.rute.k2a
+- Mengangkatku melewati batang pohonnya -> lab.rute.k2c
+
+== lab.rute.k2a
+>> benar
+alex:Senang| Nah. Kalau jalurnya tidak bisa dibuka, rapatnya yang bergeser. Aku tetap ikut dari awal.
+
+== lab.rute.k2b
+alex:tegas| Lalu siapa yang membawakan ide-ide hebatku? Aku ingin ikut rapatnya, bukan membaca hasilnya.
+
+== lab.rute.k2c
+alex:tegas| Kalau kita jatuh, rapatnya pindah ke poliklinik. Cari jalur lain dulu dan tanyakan pendapatku.
+
+== lab.rute.selesai
+alex:yakin| Kamu resmi lebih pintar daripada aplikasi petaku. Jangan sombong, saingannya memang tidak berat.
+
+== lab.tanya.kenal
+alex:Senang| Minggu lalu ada orang baik hati yang mendorong kursiku menyeberang jalan. Masalahnya, aku sedang menunggu teman di sisi yang tadi.
+vicent:Tertawa| Terus kamu bagaimana?
+alex:yakin| Aku menyeberang lagi. Niatnya baik sekali, tinggal ditambah satu pertanyaan. Ayo kita latihan bagian itu.
+
+== lab.tanya.k1
+alex:| Temanmu cerita bahwa tawarannya pernah ditolak oleh seorang pengguna kursi roda. Sekarang ia tidak mau menawarkan bantuan lagi.
+? Apa yang kamu katakan kepadanya?
+- "Tawarkan saja lagi lain kali. Ditolak itu biasa dan bukan berarti kamu salah." -> lab.tanya.k1a
+- "Benar, biar mereka sendiri yang meminta." -> lab.tanya.k1b
+- "Lain kali tanyakan lewat temannya, siapa tahu orangnya malu." -> lab.tanya.k1c
+
+== lab.tanya.k1a
+>> benar
+alex:Senang| Pas. Hari ini aku menolak karena bisa sendiri. Besok saat hujan mungkin aku yang memanggilmu duluan.
+
+== lab.tanya.k1b
+alex:Berpikir| Kadang sulit meminta kalau semua orang menghindar. Tawaran yang sopan selalu enak didengar walau jawabannya tidak.
+
+== lab.tanya.k1c
+alex:tegas| Yang duduk di kursi ini aku, jadi tanyakan kepadaku. Kalau lewat temanku, yang kamu dapat jawaban temanku.
+
+== lab.tanya.k2
+alex:| Seorang mahasiswa berjalan memakai kruk dan buku-bukunya jatuh berserakan di lorong.
+? Apa yang kamu lakukan?
+- Memegangi badannya supaya ia tidak ikut jatuh -> lab.tanya.k2b
+- Mengambil kruknya supaya tangannya bebas -> lab.tanya.k2c
+- Bertanya, "Boleh kubantu ambilkan bukunya?" -> lab.tanya.k2a
+
+== lab.tanya.k2a
+>> benar
+alex:Senang| Kamu menawarkan hal yang jelas dan ia tinggal menjawab ya atau tidak. Sederhana sekali.
+
+== lab.tanya.k2b
+alex:tegas| Ia bisa kehilangan keseimbangan karena dipegang tiba-tiba. Yang jatuh itu bukunya, bukan orangnya.
+
+== lab.tanya.k2c
+alex:tegas| Kruk itu yang membuatnya tetap berdiri. Jangan diambil, tawarkan saja untuk memungut bukunya.
+
+== lab.tanya.selesai
+alex:Senang| Sekarang kamu boleh menawariku apa saja. Terutama es jeruk, untuk yang satu itu jawabanku selalu iya.
+
+# ---------------- RAKA
+== lab.raka.kenal
+raka:fokus| Aku Raka dari Pendidikan Teknologi Informasi. Aku autistik.
+raka:tenang| Dinding di stasiun ini meredam suara dan lampunya tidak menyilaukan. Aku memilihnya sendiri dan sudah mengujinya sebelas kali.
+vicent:lega| Sebelas kali? Pantas rasanya nyaman.
+raka:fokus| Ini cara yang cocok untukku. Temanku yang juga autistik mungkin memilih yang lain. Kamu akan bertemu salah satunya nanti.
+
+== lab.raka.lagi
+raka:tenang| Kamu datang lagi. Susunan stasiunnya tetap sama, jadi kamu tidak perlu menghafal ulang.
+
+== lab.raka.lencana
+raka:tenang| Ini lencana Sensory Ally. Aku memberikannya karena kamu bertanya dan tidak menebak. Itu alasan yang jelas.
+
+== lab.langkah.kenal
+raka:fokus| Pak Rendra orangnya baik. Tetapi saat panik, satu kalimatnya berisi lima perintah dan satu permintaan maaf.
+vicent:Tertawa| Aku juga sering kehilangan jejak di perintah ketiga.
+raka:tenang| Bagus, berarti ini bukan hanya untukku. Kita akan memecah kalimatnya menjadi langkah kecil.
+
+== lab.langkah.k1
+raka:fokus| Kamu selesai memberi petunjuk dan aku mengangguk.
+? Bagaimana kamu memastikan petunjukmu sudah jelas?
+- Mengangguk berarti sudah paham, jadi langsung berangkat -> lab.langkah.k1b
+- Bertanya, "Apa langkah pertamamu? Ada yang perlu kuubah?" -> lab.langkah.k1a
+- Memintaku menyebutkan semua langkahnya dari hafalan -> lab.langkah.k1c
+
+== lab.langkah.k1a
+>> benar
+raka:tenang| Bagus. Kalau aku salah menangkap maksudmu, kita mengetahuinya di sini dan bukan di tengah tangga.
+
+== lab.langkah.k1b
+raka:fokus| Kadang aku mengangguk supaya orangnya berhenti bicara. Lebih aman kalau kamu menanyakan langkah pertamaku.
+
+== lab.langkah.k1c
+raka:bising| Itu jadi ujian menghafal dan aku sibuk mengingat urutannya. Tanyakan saja langkah pertamaku.
+
+== lab.langkah.k2
+raka:fokus| Alarm masih berbunyi keras. Aku menutup telinga dan tidak menjawabmu.
+? Apa yang kamu lakukan?
+- Memegang bahunya dan menariknya supaya cepat -> lab.langkah.k2b
+- Membacakan semua langkah lagi dari awal -> lab.langkah.k2c
+- Menunjukkan satu kartu langkah, memberinya waktu, lalu berjalan bersama ke tempat yang lebih tenang -> lab.langkah.k2a
+
+== lab.langkah.k2a
+>> benar
+raka:tenang| Ya. Kartunya tetap terbaca walau telingaku sedang penuh.
+
+== lab.langkah.k2b
+raka:bising| Jangan menyentuhku tiba-tiba. Tunjukkan satu kartu lalu beri aku waktu.
+
+== lab.langkah.k2c
+raka:bising| Itu terlalu banyak untuk telingaku. Satu kartu saja sudah cukup.
+
+== lab.langkah.selesai
+raka:tenang| Petunjukmu rapi. Aku akan memberikan salinannya kepada Pak Rendra. Beliau pasti senang karena kalimatnya jadi pendek.
+
+== lab.cocok.kenal
+raka:fokus| Kemarin satu pengumuman ditempel di mading. Mika membacanya, Luna tidak tahu ada pengumuman, dan aku menghitung ada tujuh kata yang tidak perlu.
+vicent:Tertawa| Kamu benar-benar menghitungnya?
+raka:tenang| Ya. Isinya sama untuk semua orang, tetapi bentuknya tidak harus sama. Kita akan mencocokkannya.
+
+== lab.cocok.k1
+raka:fokus| Ada anggota tim baru dan kamu belum tahu bagaimana ia suka menerima kabar.
+? Apa yang kamu lakukan?
+- Bertanya, "Kamu lebih enak dikabari lewat apa?" -> lab.cocok.k1a
+- Mengirim lima bentuk pesan sekaligus supaya aman -> lab.cocok.k1b
+- Memakai cara yang cocok untukku karena sudah terbukti -> lab.cocok.k1c
+
+== lab.cocok.k1a
+>> benar
+raka:tenang| Satu pertanyaan dan selesai. Catat jawabannya supaya ia tidak perlu mengulang.
+
+== lab.cocok.k1b
+raka:fokus| Ia akan menerima pesan yang sama lima kali dan harus memeriksa apakah isinya berbeda. Satu pertanyaan lebih cepat.
+
+== lab.cocok.k1c
+raka:fokus| Cara itu terbukti untukku. Untuk orang lain belum tentu, jadi tanyakan dulu.
+
+== lab.cocok.k2
+raka:| Latihan evakuasi dimulai besok dan alarmnya akan sangat keras.
+? Apa yang kamu sampaikan kepadaku hari ini?
+- Tidak ada, supaya latihannya terasa seperti sungguhan -> lab.cocok.k2b
+- "Besok mungkin ada alarm, tetapi tidak usah khawatir." -> lab.cocok.k2c
+- "Alarm berbunyi besok pukul sepuluh selama dua menit. Kamu boleh memakai peredam." -> lab.cocok.k2a
+
+== lab.cocok.k2a
+>> benar
+raka:tenang| Aku bisa bersiap dan ikut berlatih dengan baik. Peredamku sudah kumasukkan ke tas.
+
+== lab.cocok.k2b
+raka:bising| Kalau alarmnya mendadak, aku sibuk dengan suaranya dan tidak sempat belajar jalurnya. Beri tahu aku sebelumnya.
+
+== lab.cocok.k2c
+raka:bising| Mungkin itu berarti aku menunggunya sepanjang hari. Katakan saja jam berapa alarmnya berbunyi.
+
+== lab.cocok.selesai
+raka:tenang| Lima orang mendapat kabar yang sama tanpa ada yang bingung. Tujuh kata yang tidak perlu juga sudah hilang.
+
+== lab.tenang.kenal
+raka:fokus| Setelah alarm, orang sering bertanya apakah aku baik-baik saja. Mereka bertanya enam kali dan yang keenam membuatku tidak baik-baik saja.
+vicent:mikir| Jadi yang kamu butuhkan sebenarnya apa?
+raka:tenang| Sudut yang tenang dan sedikit waktu. Kamu akan menatanya untukku, lalu untuk Dimas. Kebutuhan kami berbeda.
+
+== lab.tenang.k1
+raka:fokus| Kampus sudah punya ruang tenang, tetapi pintunya dikunci dan kuncinya dibawa petugas yang sedang cuti.
+? Apa yang kamu usulkan?
+- Ruangnya dibuka setiap jam kuliah dan letaknya tercantum di peta kampus -> lab.tenang.k1a
+- Setiap orang yang ingin masuk mengisi formulir dulu -> lab.tenang.k1b
+- Kuncinya dititipkan ke satpam di lantai bawah -> lab.tenang.k1c
+
+== lab.tenang.k1a
+>> benar
+raka:tenang| Ya. Saat kepalaku penuh, aku tidak sanggup mencari kunci atau menjelaskan alasanku.
+
+== lab.tenang.k1b
+raka:bising| Mengisi formulir saat kepalaku penuh itu sulit sekali. Biarkan saja pintunya terbuka.
+
+== lab.tenang.k1c
+raka:fokus| Berarti aku harus turun, mencari satpam, lalu menjelaskan alasanku. Saat kepalaku penuh, tiga hal itu terlalu banyak.
+
+== lab.tenang.k2
+raka:| Seorang teman duduk di sudut tenang sambil menggoyangkan badannya pelan. Ia tidak membahayakan siapa pun.
+? Apa yang kamu lakukan?
+- Menanyakan berkali-kali apakah ia baik-baik saja -> lab.tenang.k2b
+- Membiarkannya dan memastikan sudut itu tetap tenang -> lab.tenang.k2a
+- Memegang bahunya supaya ia berhenti bergoyang -> lab.tenang.k2c
+
+== lab.tenang.k2a
+>> benar
+raka:tenang| Benar. Itu cara tubuhnya menenangkan diri. Nanti ia sendiri yang akan bergabung lagi.
+
+== lab.tenang.k2b
+raka:fokus| Satu pertanyaan sudah cukup. Sesudah itu gerakannya yang menolongnya, bukan pertanyaanmu.
+
+== lab.tenang.k2c
+raka:bising| Sentuhan mendadak menambah satu rangsangan lagi. Gerakan itu justru cara tubuhnya menenangkan diri.
+
+== lab.tenang.selesai
+raka:tenang| Aku mencatat waktunya. Dimas dan aku sama-sama kembali tenang dalam sembilan menit. Tatananmu berhasil.
+
+# ---------------- BU SARI
+== lab.sari.kenal
+sari:cerita| Sini, Nak, duduk dulu. Ibu yang memegang kantin FILKOM, jadi panggil saja Bu Sari.
+sari:| Sekarang lutut Ibu perlu teman, makanya Ibu memakai alat jalan ini. Ibu masih kuat berjalan asal jalannya benar.
+vicent:mikir| Berarti jalannya yang harus dibenahi dan bukan Ibu yang harus dipaksa kuat.
+sari:cerita| Nah, kamu cepat mengerti. Sudah makan belum? Kalau sudah, ayo bantu Ibu membenahi jalan.
+
+== lab.sari.lagi
+sari:cerita| Eh, Nak Vicent datang lagi. Ibu senang, soalnya sejak kamu ke sini jalannya makin enak.
+
+== lab.sari.lencana
+sari:cerita| Ini lencana Safe Path Guardian buat kamu. Ibu lap dulu sampai mengilap. Jangan sampai hilang di mesin cuci, ya.
+
+== lab.jalan.kenal
+sari:khawatir| Lorong ini katanya aman. Kemarin Ibu lewat dan Ibu harus berhenti enam kali, padahal cuma mau mengantar pisang goreng.
+vicent:mikir| Enam kali? Apa saja yang membuat Ibu berhenti?
+sari:cerita| Itu yang harus kamu temukan. Lihat baik-baik, sebab tidak semua yang kelihatan aneh itu mengganggu.
+
+== lab.jalan.k1
+sari:khawatir| Bayangkan kita sedang berjalan lalu Ibu berhenti dan berpegangan ke tembok.
+? Apa yang kamu katakan?
+- "Ibu mau duduk dulu atau lanjut pelan-pelan?" -> lab.jalan.k1a
+- "Ayo, Bu, sedikit lagi, jangan berhenti." -> lab.jalan.k1b
+- Tidak berkata apa-apa dan langsung mengangkat alat jalan Ibu -> lab.jalan.k1c
+
+== lab.jalan.k1a
+>> benar
+sari:cerita| Ibu mau duduk sebentar lalu lanjut lagi. Kalau ditanya begitu, menjawabnya jadi gampang.
+
+== lab.jalan.k1b
+sari:ngomel| Kalau disuruh buru-buru, lutut Ibu malah makin gemetar. Tanya dulu Ibu maunya bagaimana.
+
+== lab.jalan.k1c
+sari:khawatir| Aduh, jangan diangkat! Itu pegangan Ibu, Nak. Tanya dulu, ya.
+
+== lab.jalan.k2
+sari:| Jalan ke poliklinik sudah rata dan kering. Panjangnya 120 meter dan dananya masih cukup untuk satu hal lagi.
+? Apa yang kamu pilih?
+- Papan bertulisan "Hati-hati" di ujung jalan -> lab.jalan.k2b
+- Karpet tebal di sepanjang jalan supaya empuk -> lab.jalan.k2c
+- Bangku bersandaran di dua titik di pinggir jalan -> lab.jalan.k2a
+
+== lab.jalan.k2a
+>> benar
+sari:cerita| Pas sekali. Ibu kuat berjalan asal ada tempat duduk di antaranya. Yang membawa belanjaan juga pasti senang.
+
+== lab.jalan.k2b
+sari:ngomel| Ibu sudah hati-hati sejak kamu belum lahir, Nak. Yang Ibu perlukan itu tempat duduk.
+
+== lab.jalan.k2c
+sari:cerita| Empuk, sih, tetapi kaki alat jalan Ibu tenggelam dan tersangkut. Dua bangku saja sudah cukup.
+
+== lab.jalan.selesai
+sari:cerita| Lorongnya enak sekali sekarang. Nanti kalau kamu menata tempat mengungsi, ingat sediakan bangku buat Ibu.
+
+== lab.singgah.kenal
+sari:cerita| Ibu mau ke poliklinik, tetapi jalannya 370 meter. Buat kamu itu dekat. Buat lutut Ibu itu seperti mendaki Semeru.
+vicent:Tertawa| Kalau ada tempat duduk di tengah jalan bagaimana, Bu?
+sari:cerita| Nah, kampus memberi tiga bangku. Tolong carikan tempatnya. Tapi jangan benar-benar di tengah jalan, nanti Luna yang duduk duluan.
+
+== lab.singgah.k1
+sari:| Masih ada sisa dana sedikit. Cukup untuk satu bangku mewah atau dua bangku sederhana. Dua-duanya punya sandaran tangan.
+? Mana yang kamu pilih?
+- Satu bangku mewah di tempat yang paling ramai -> lab.singgah.k1b
+- Dua bangku sederhana supaya jaraknya makin pendek -> lab.singgah.k1a
+- Satu bangku mewah di tengah perjalanan -> lab.singgah.k1c
+
+== lab.singgah.k1a
+>> benar
+sari:cerita| Betul. Buat lutut Ibu, bangku yang dekat lebih berharga daripada bangku yang empuk.
+
+== lab.singgah.k1b
+sari:khawatir| Ramai itu enak buat mengobrol, Nak. Tetapi lutut Ibu keburu menyerah sebelum sampai ke sana.
+
+== lab.singgah.k1c
+sari:cerita| Pasti empuk sekali. Tetapi Ibu harus berjalan jauh dulu untuk merasakannya. Dua yang sederhana saja, ya.
+
+== lab.singgah.k2
+sari:| Pengurus kampus mengeluh bangku di jalan ini jarang diduduki, jadi mau dipindahkan ke taman yang lebih ramai.
+? Apa jawabanmu?
+- "Pindahkan saja, sayang kalau menganggur." -> lab.singgah.k2b
+- "Bangku ini memang jarang dipakai, tetapi tanpa bangku ini Bu Sari tidak bisa sampai ke poliklinik." -> lab.singgah.k2a
+- "Pindahkan, nanti Bu Sari diantar orang saja." -> lab.singgah.k2c
+
+== lab.singgah.k2a
+>> benar
+sari:cerita| Kamu ini pintar membela orang. Besok Ibu gorengkan pisang yang paling besar.
+
+== lab.singgah.k2b
+sari:khawatir| Lho, Ibu yang duduk di situ dua kali seminggu. Yang penting bukan ramainya, tetapi siapa yang membutuhkannya.
+
+== lab.singgah.k2c
+sari:ngomel| Ibu masih bisa jalan sendiri, Nak. Yang Ibu minta cuma tempat duduk, bukan pengawal.
+
+== lab.singgah.selesai
+sari:cerita| Sekarang Ibu bisa ke poliklinik kapan saja tanpa menunggu ada yang mengantar. Rasanya seperti punya kampus sendiri.

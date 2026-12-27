@@ -1,0 +1,35 @@
+# Jeda: Hari Perbaikan
+== j.awal
+rendra:| Puncak musim hujan tinggal beberapa minggu lagi. Kampus memberi kita tiga poin untuk memperbaiki jalan, dan itu tidak cukup untuk semuanya.
+naya:menenangkan| Karena itu kita dengarkan dulu alasan setiap orang. Setelah semuanya bicara, baru kita putuskan bersama di papan rencana.
+
+== j.alex
+alex:yakin| Aku mengusulkan ramp di trotoar Jalan Samantha Krida. Harganya memang dua poin, tapi yang terbantu bukan cuma aku. Bu Sari juga lewat situ setiap hari.
+alex:| Bayangkan rasanya bisa berangkat kapan saja tanpa harus menunggu orang lain mengangkatku.
+
+== j.luna
+luna:| Aku ingin portal motor di jalur Perpustakaan dibuka. Tongkatku menyangkut di situ hampir setiap hari dan kursi roda jelas tidak muat.
+luna:usil| Tapi kalau jadi dibuka, tolong kabari aku dulu. Lututku sudah telanjur hafal letaknya.
+
+== j.mika
+mika:waspada| (menulis) Aku butuh lampu darurat di jalur belakang. Kalau listrik padam, aku tidak bisa melihat jalan dan tidak bisa membaca tulisan siapa pun.
+sekar:| Bahasa isyarat juga perlu cahaya. Kalau gelap total, kami berdua tidak bisa mengobrol sama sekali.
+
+== j.darto
+darto:teliti| Kalau saya memilih selokan di sebelah trotoar itu, Mas. Isinya penuh daun dan gelas plastik, jadi hujan satu jam saja airnya sudah meluap.
+darto:| Cukup dibersihkan setengah hari dan genangannya akan datang jauh lebih lambat.
+
+== j.bima
+bima:semangat| Pindahkan saja parkir motor di jalur belakang ke lahan sebelah! Aku dan anak-anak Teknik bisa mengerjakannya besok.
+
+== j.sari
+sari:khawatir| Ibu setuju dengan Alex. Trotoar itu tinggi sekali sampai alat jalan Ibu harus diangkat dulu sebelum kaki Ibu bisa ikut naik.
+sari:cerita| Oh iya, ini ada gorengan hangat. Rapat dengan perut kosong biasanya cuma menghasilkan pertengkaran.
+
+== j.pilih
+rendra:bangga| Baik. Itulah yang akan kita kerjakan minggu ini.
+naya:menenangkan| Tidak ada pilihan yang salah di sini. Usulan yang belum sempat dikerjakan tetap kita catat karena hambatannya masih ada di luar sana.
+
+== j.jadi
+bima:semangat| Semuanya selesai tepat waktu! Ayo lihat hasilnya.
+vicent:lega| Dulu kukira tugas kita adalah menolong orang. Ternyata yang lebih sering dibutuhkan adalah jalan yang benar.

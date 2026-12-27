@@ -1,0 +1,123 @@
+# Misi 3: Semua Sampai di Samantha Krida
+== m3.awal
+rendra:tegas| Hujan ekstrem membuat air meluap dari Jalan Veteran dan listrik seluruh kampus padam. Kita membuka Samantha Krida sebagai tempat berlindung.
+naya:serius| Raka sudah Ibu antar ke sana. Tapi masih ada empat orang yang belum sampai. Alex di Gedung F, Luna di Perpustakaan, Mika di Gerbang BNI, dan Bu Sari di kantin.
+bima:serius| Ada satu kabar buruk lagi. Dahan besar tumbang di trotoar Jalan Samantha Krida, jadi kursi roda dan alat bantu jalan tidak bisa lewat.
+rendra:| Kita hanya punya {langkah} langkah sebelum hampir semua jalan tergenang. Kalau lewat dari itu, tim penyelamat yang harus menjemput mereka.
+vicent:mikir| Semua yang kita pelajari selama ini adalah untuk hari ini. Kita buka petanya dan tanya orangnya dulu. Setelah itu baru bergerak.
+
+== m3.mika.kanal
+|Ponselmu bergetar. Ada pesan dari Mika: "Air di gerbang sudah 8 cm. Aku berangkat sekarang lewat jalan kantin. Jangan khawatir!"
+vicent:lega| Untung waktu itu kita membuka laporan lewat tulisan.
+
+== m3.alex
+? Hujan makin deras dan Alex sudah menunggu kabar darimu. Apa yang kamu katakan?
+- "Kamu tunggu di sini saja. Nanti kujemput pakai mobil." -> m3.alex.tunggu
+- "Dari sini jalan mana yang paling enak untukmu?" -> m3.alex.tanya
+
+== m3.alex.tunggu
+alex:tegas| Jalan mobil sudah tergenang dari tadi. Aku tidak mau duduk menunggu jemputan yang belum tentu bisa datang.
+>> tunggu
+alex:yakin| Aku hafal jalan di sekitar sini, jadi tanyakan saja kepadaku.
+
+== m3.alex.tanya
+alex:yakin| Itu dia pertanyaan yang kutunggu.
+
+== m3.alex2
+alex:| Ada dua pilihan. Kalau lewat kantin dan trotoar, kita perlu memasang ramp dan menyingkirkan dahan yang tumbang. Kalau lewat belakang, jalannya harus selebar 92 sentimeter dan ada cahaya.
+alex:Senang| Begitu salah satu jalannya beres, aku bisa berangkat sendiri. Jadi kamu bisa mengurus yang lain.
+
+== m3.luna
+? Luna berdiri di dekat pintu Perpustakaan. Di sebelah kanannya ada genangan. Apa yang kamu katakan?
+- "Awas! Di sana ada air!" -> m3.luna.sana
+- "Luna, ini Vicent. Ada genangan lima langkah di sebelah kananmu." -> m3.luna.jelas
+
+== m3.luna.sana
+luna:protes| Di sana itu di mana? Buatku kata itu bisa berarti seluruh dunia.
+>> sana
+vicent:| Maaf. Genangannya di sebelah kananmu dan jaraknya lima langkah.
+luna:menyimak| Nah, sekarang aku tahu harus bergeser ke kiri.
+
+== m3.luna.jelas
+luna:menyimak| Berarti aku bergeser ke kiri. Makasih, petunjukmu makin jago saja.
+
+== m3.luna2
+luna:| Katanya listrik padam, ya? Buatku tidak ada bedanya karena jalur belakang itu kulewati setiap hari.
+luna:usil| Kalau ada yang takut gelap, kirim saja ke sini. Biar aku yang jadi pemandunya.
+luna:| Aku cuma perlu teman kalau lewat Jalur Bundaran. Di sana tidak ada tepi yang bisa kuraba dengan tongkat, jadi aku tidak tahu mana trotoar dan mana jalan raya.
+
+== m3.mika
+|Mika sedang memotret papan duga air. Ia belum tahu ke mana semua orang mengungsi.
+? Hujan sangat deras. Bagaimana kamu memberi tahu Mika?
+- Berteriak dari seberang jalan, "Mika! Pergi ke Samantha Krida!" -> m3.mika.teriak
+- Mendekat sampai ia melihatmu lalu menuliskan tujuannya di ponsel -> m3.mika.tulis
+
+== m3.mika.teriak
+|Suaramu hilang ditelan hujan dan Mika tetap memandangi papan duga air.
+>> teriak
+|Kamu mendekat ke depannya lalu menulis, "Kita mengungsi ke Samantha Krida lewat jalan kantin."
+mika:waspada| (menulis) Siap! Airnya naik cepat sekali. Tadi masih di garis dua dan sekarang sudah di garis empat.
+
+== m3.mika.tulis
+mika:waspada| (menulis) Siap! Airnya naik cepat sekali. Tadi masih di garis dua dan sekarang sudah di garis empat.
+
+== m3.sari
+sari:khawatir| Tunggu sebentar, Nak. Ibu masih membungkus nasi. Kalau tidak dibawa, nanti orang-orang di sana makan apa?
+? Bu Sari masih sibuk di dapur, padahal air terus naik. Apa jawabanmu?
+- "Tinggalkan saja nasinya, Bu! Ayo kugandeng sekarang!" -> m3.sari.tinggal
+- "Biar aku yang membawa nasinya. Ibu mau lewat jalan mana?" -> m3.sari.bawa
+
+== m3.sari.tinggal
+sari:ngomel| Eh, pelan-pelan! Ibu berjalan dengan bertumpu pada alat ini. Kalau digandeng begitu, malah kita berdua yang jatuh.
+>> gandeng
+sari:| Kalau kamu mau membantu, bawakan saja nasinya. Itu jauh lebih berguna.
+
+== m3.sari.bawa
+sari:cerita| Nah, itu baru namanya membantu. Terima kasih, Nak.
+
+== m3.sari2
+sari:| Ibu masih kuat berjalan asalkan trotoarnya tidak tinggi. Yang Ibu takutkan itu genangan dalam karena lubangnya tidak kelihatan.
+sari:| Kalau rutenya dekat, Ibu berani sendiri. Kalau jauh, tolong ada yang menemani, ya.
+
+== m3.dahan
+bima:semangat| Dahannya sudah kusingkirkan dan trotoarnya terbuka lagi!
+== m3.ramp
+bima:semangat| Ramp sudah terpasang di kedua ujung trotoar. Sekarang kursi roda bisa langsung naik.
+== m3.selokan
+darto:teliti| Selokannya sudah lancar lagi, Mas. Genangan di jalan ini bakal naik lebih lambat.
+== m3.motor
+bima:semangat| Semua motor sudah dipindahkan dan jalannya sekarang selebar 120 sentimeter.
+|Kamu mengabari Luna bahwa susunan jalur belakang berubah supaya ia tidak kaget.
+== m3.portal
+darto:teliti| Portalnya sudah saya buka, Mas. Lebarnya sekarang 120 sentimeter.
+|Kamu mengabari Luna bahwa portal itu sudah tidak ada di tempat biasanya.
+== m3.lampu
+darto:teliti| Lampu darurat di jalur belakang sudah menyala dan baterainya tahan sampai pagi.
+
+== m3.fase3
+rendra:tegas| (radio) Kita masuk fase tiga. Jalan utama mulai tergenang, jadi periksa peta sebelum lewat.
+== m3.fase4
+rendra:tegas| (radio) Ini fase empat. Tim penyelamat BPBD mulai menjemput siapa pun yang masih di jalan.
+
+== m3.tiba
+naya:haru| Akhirnya semua sudah berkumpul di sini dengan selamat.
+sari:cerita| Nasinya juga selamat. Tidak ada satu bungkus pun yang basah.
+rendra:sadar| Sekarang kita punya tugas baru. Ruangan ini masih kosong, sedangkan sebentar lagi ratusan orang akan datang mengungsi.
+alex:yakin| Kalau begitu kita tata bersama. Aku mengurus logistik, Mika papan informasi, Luna memeriksa pengumuman, dan Raka mengatur area tenang.
+
+== m3.tata
+raka:tenang| Area tenang sudah siap. Lampunya redup dan tidak ada pengeras suara. Aturannya sudah kutulis dan kutempel di pintu masuk.
+luna:menyimak| Pengumumannya terdengar jelas sampai ke pojok. Isinya juga menyebut arah dan jumlah langkah, jadi aku bisa langsung berjalan.
+mika:senang| (menulis) Papan informasiku terbaca sampai dari tribun atas. Setiap jam akan kuperbarui.
+alex:Senang| Jalur masuknya lapang dan toiletnya bisa dicapai dengan kursi roda. Kita siap menerima tamu.
+vicent:lega| Awalnya kukira aku yang akan menolong kalian. Ternyata kalian yang membuat tempat ini bisa dipakai semua orang.
+naya:haru| Sebelum kamu istirahat, Vicent, Ibu masih punya satu gambar untukmu. Kali ini tempat yang belum pernah kamu lihat sama sekali.
+
+== m3.epilog
+rendra:bangga| Hari ini kita mengadakan gladi ulang. Dua bulan yang lalu saya berdiri di sini dan bilang bahwa sirene saja sudah cukup.
+reno:tulus| Dua bulan yang lalu aku masih memarkir motor di atas ramp.
+bima:Tertawa| Dua bulan yang lalu aku mengangkat Alex tanpa bertanya dulu.
+alex:ngakak| Yang itu masih kuingat dan akan terus kuceritakan sampai kamu wisuda.
+naya:haru| Rencana yang baik tidak diukur dari berapa banyak orang yang kita tolong. Rencana yang baik membuat sesedikit mungkin orang harus menunggu ditolong.
+vicent:lega| Baik, Tim. Kita ulangi dari awal. Alex, kali ini kamu yang memimpin.
+alex:yakin| Dengan senang hati. Semuanya siap? Kita mulai!

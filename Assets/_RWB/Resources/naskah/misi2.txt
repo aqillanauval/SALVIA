@@ -1,0 +1,155 @@
+# Misi 2: Lift Berhenti
+== m2.awal
+naya:| Selamat datang di uji coba PetaAkses versi dua. Hari ini Vicent yang memimpin. Mika akan menyusul karena masih asyik di ruang baca lantai dua.
+alex:yakin| Aku sudah mencobanya semalam. Versi yang ini tidak sok tahu lagi karena isinya benar-benar hasil pengukuran.
+luna:usil| Yang paling penting, sekarang ponselku bisa membacakan isinya. Versi satu dulu cuma bisa menyebut "gambar, gambar, gambar".
+raka:fokus| Aku menemukan satu kekurangan. Di daftar periksanya ada langkah yang hilang, yaitu nomor empat.
+vicent:Tertawa| Masa, sih? Coba kita lihat sama-sama nomor em—
+
+== m2.gempa
+|Lantai bergetar. Kaca jendela berderak dan lampu di langit-langit berayun. Gempa!
+? Kamu hanya punya beberapa detik. Apa yang kamu lakukan?
+- Berlindung di bawah meja sambil memegangi kakinya -> m2.sikap.benar
+- Berlari ke tangga secepat mungkin -> m2.sikap.lari
+
+== m2.sikap.benar
+vicent:panik| Semuanya berlindung di bawah meja dan lindungi kepala!
+alex:tegas| Rodaku sudah kukunci. Aku membungkuk dan melindungi kepala dari sini.
+
+== m2.sikap.lari
+alex:tegas| Jangan lari! Orang justru sering terluka karena berlari saat lantainya masih berguncang!
+vicent:panik| I-iya! Ayo semuanya ke bawah meja!
+>> lari
+alex:| Rodaku sudah kukunci. Aku membungkuk dan melindungi kepala dari sini.
+
+== m2.tenang
+naya:serius| Guncangannya sudah berhenti. Apa ada yang terluka?
+luna:| Aku baik-baik saja. Cuma jantungku yang masih ikut gempa.
+raka:bising| Alarmnya keras sekali.
+alex:| Aku aman. Tapi lift pasti sudah mati otomatis, sedangkan kita masih di lantai empat.
+naya:menenangkan| Vicent, kamu yang paling mengenal gedung ini. Bicaralah dulu dengan setiap orang supaya kamu tahu cara turun yang cocok untuk mereka. Setelah itu baru kita susun urutannya.
+
+== m2.alex
+? Alex sudah bersiap di dekat pintu. Bagaimana kamu membuka percakapan?
+- "Ayo naik ke punggungku supaya cepat!" -> m2.alex.gendong
+- "Bagaimana kalau kursi rodamu kami gotong bertiga?" -> m2.alex.gotong
+- "Cara turun seperti apa yang paling aman untukmu?" -> m2.alex.tanya
+
+== m2.alex.gendong
+alex:tegas| Jangan, Cent. Kita ada di lantai empat. Kalau kamu tersandung sekali saja, kita berdua terguling sampai bawah.
+>> tolak
+vicent:| Kamu benar dan aku minta maaf. Jadi cara apa yang aman untukmu?
+alex:yakin| Pakai kursi evakuasi. Letaknya di ujung koridor dekat Tangga Timur.
+
+== m2.alex.gotong
+alex:tegas| Kursiku berat, sedangkan tangganya sempit dan kalian tidak punya pegangan. Itu berbahaya untuk kita semua.
+>> tolak
+vicent:| Baik. Kalau begitu cara apa yang aman untukmu?
+alex:yakin| Pakai kursi evakuasi. Letaknya di ujung koridor dekat Tangga Timur.
+
+== m2.alex.tanya
+alex:yakin| Makasih kamu tetap bertanya di saat genting begini. Aku mau memakai kursi evakuasi yang ada di ujung koridor dekat Tangga Timur.
+
+== m2.alex2
+alex:| Kursi itu perlu dua penolong dan mereka harus tahu caranya. Aku hafal langkah-langkahnya, jadi biar aku yang melatih. Tidak akan lama.
+alex:| Setelah sampai bawah aku tidak bisa lewat pintu depan karena ada lima anak tangga. Kita keluar lewat ramp samping, asalkan tidak ada motor yang menutupinya.
+vicent:lega| Jadi kita ambil kursi evakuasi, berlatih sebentar, lalu keluar lewat ramp samping. Bagaimana dengan kursi rodamu?
+alex:Senang| Relawan bisa membawanya turun dalam keadaan kosong. Tolong jangan sampai tertinggal karena itu kakiku di bawah nanti.
+
+== m2.luna
+? Luna menoleh ke arah suaramu. Apa yang kamu katakan?
+- "Pegang aku! Kita ke sana sekarang!" -> m2.luna.sana
+- "Pegangan di Tangga Barat utuh sampai bawah, sedangkan di Tangga Timur putus. Kamu mau lewat mana?" -> m2.luna.jelas
+
+== m2.luna.sana
+luna:protes| Ke sana itu ke mana? Lagi pula biasanya aku yang memegang lengan orang dan bukan orang yang menarikku.
+>> sana
+vicent:| Maaf, Luna. Maksudku Tangga Barat di kiri koridor, kira-kira dua puluh langkah dari sini. Pegangannya utuh sampai bawah.
+luna:menyimak| Nah, kalau penjelasannya begitu aku langsung punya gambarannya.
+
+== m2.luna.jelas
+luna:menyimak| Kalau begitu aku pilih Tangga Barat. Setiap minggu aku memang lewat situ.
+
+== m2.luna2
+luna:Senang| Aku bisa turun sendiri lewat Tangga Barat sambil mengabari orang di lobi bahwa kalian masih di atas. Kalau kamu lebih suka aku menemani tim di sini, aku juga siap.
+
+== m2.raka
+? Raka menekan peredam di telinganya karena alarm masih berbunyi. Apa yang kamu katakan?
+- "Ayo cepat bawa tas terus turun terus jangan lari dan awas pecahan kaca!" -> m2.raka.banyak
+- "Pakai peredammu dulu. Setelah itu ikut aku." -> m2.raka.tepat
+
+== m2.raka.banyak
+raka:bising| ...
+|Raka menutup telinganya dan berhenti bergerak. Terlalu banyak perintah yang datang bersamaan.
+>> banyak
+naya:menenangkan| Coba satu petunjuk saja, Vicent. Ucapkan pelan-pelan dan beri dia waktu.
+vicent:| Raka, pasang dulu peredammu.
+raka:tenang| Sudah terpasang. Sekarang aku siap mendengar langkah berikutnya.
+
+== m2.raka.tepat
+raka:tenang| Peredamku sudah terpasang. Sekarang aku ikut kamu.
+
+== m2.raka2
+raka:fokus| Urutan yang benar adalah turun, keluar, berkumpul, lalu menghitung orang. Menghitung orang itulah langkah nomor empat yang hilang di daftarmu.
+vicent:lega| Ternyata itu yang mau kamu sampaikan tadi. Nanti tolong ingatkan kami waktu sampai di bawah, ya.
+
+== m2.mika
+|Mika sedang memunguti buku yang berjatuhan. Ia merasakan guncangan tadi, tetapi tidak tahu bahwa alarm masih berbunyi.
+? Bagaimana kamu memberi tahu Mika?
+- Menepuk bahunya dari belakang lalu menarik tangannya -> m2.mika.tarik
+- Berdiri di depannya lalu menulis, "Tadi gempa. Kita turun lewat tangga karena lift mati." -> m2.mika.tulis
+
+== m2.mika.tarik
+mika:Kaget| (tersentak lalu menulis) Kamu bikin jantungku copot! Lain kali muncul dari depan dan tulis dulu.
+>> tarik
+vicent:| (mengetik) Maaf. Tadi gempa dan alarm masih berbunyi. Kita turun lewat tangga karena lift mati.
+mika:waspada| (menulis) Nah, ini baru jelas. Aku ikut.
+
+== m2.mika.tulis
+mika:waspada| (menulis) Pantas semua bukuku jatuh. Makasih ya, pesanmu jelas dan aku tidak perlu menebak.
+
+== m2.mika.tahu
+mika:senang| (menulis) Lampu tandanya menyala dan aku langsung membaca petunjuknya. Itu lampu yang kamu pasang waktu uji sirene, kan?
+vicent:lega| (mengetik) Iya, dan aku senang sekali lampunya bekerja. Kamu bisa turun sekarang.
+
+== m2.kursi
+vicent:| Ini dia kursi evakuasinya. Rodanya punya penahan sehingga bisa meluncur pelan di anak tangga.
+bima:semangat| Begitu alarm berbunyi aku langsung naik dari lantai tiga. Badanku memang cocok untuk urusan begini, jadi aku siap jadi penolong!
+
+== m2.latih
+alex:yakin| Dengarkan baik-baik. Satu orang di atas memegang rem dan satu orang di bawah menghadap ke arahku. Jangan pernah menarik lenganku.
+bima:serius| Rem di atas, penjaga di bawah, dan lengan Alex tidak boleh ditarik. Aku mengerti.
+alex:| Setiap kali sampai di satu lantai kita berhenti. Tanyakan dulu apakah aku siap sebelum turun lagi.
+bima:ragu| Kalau nanti aku salah pegang bagaimana?
+alex:ngakak| Tenang saja. Aku akan berteriak lebih keras daripada sirenenya Pak Rendra.
+
+== m2.loker
+|Kalian berdua menggeser loker yang roboh ke sisi dinding. Sekarang jalan ke Tangga Timur terbuka.
+
+== m2.motor
+|Kamu memindahkan motor di ramp samping satu per satu. Sekarang lebarnya 120 sentimeter.
+reno:salah| Eh, itu motorku! Kukira jalan landai ini tempat parkir yang kebetulan kosong.
+vicent:| Ini satu-satunya jalan keluar untuk Alex, Ren.
+reno:tulus| Ya ampun, aku tidak pernah terpikir sampai situ. Maaf, ya. Sini aku bantu pindahkan motor yang lain.
+
+== m2.lift
+|Lift berhenti otomatis setelah gempa dan tidak boleh dipakai sebelum diperiksa teknisi.
+
+== m2.susulan
+|Gempa susulan! Plafon di atas Tangga Timur retak dan debunya berjatuhan.
+darto:kaget| Tangga Timur ditutup! Semuanya lewat Tangga Barat!
+
+== m2.fase4
+|Tim penyelamat BPBD sudah tiba dan mulai masuk ke gedung.
+
+== m2.kumpul
+raka:fokus| Sekarang langkah nomor empat. Kita hitung orang.
+naya:haru| Alex, Luna, Raka, dan Mika. Syukurlah semuanya lengkap.
+alex:Senang| Empat orang turun dengan empat cara yang berbeda dan tidak ada yang digendong.
+luna:usil| Kecuali kursi rodamu. Kudengar dia digendong turun dengan penuh kasih sayang.
+alex:ngakak| Biarkan saja. Hari ini dia memang pantas dimanja.
+
+== m2.kumpul.jemput
+raka:fokus| Sekarang langkah nomor empat. Kita hitung orang.
+naya:menenangkan| Semuanya selamat. Sebagian dijemput tim penyelamat, dan meminta bantuan seperti itu tidak salah sama sekali.
+alex:| Lain kali aku ingin turun dengan caraku sendiri. Artinya alat dan penolongnya harus sudah siap sebelum gempanya datang.

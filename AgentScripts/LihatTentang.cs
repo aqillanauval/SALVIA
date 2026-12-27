@@ -1,0 +1,9 @@
+using System.Collections;using System.Linq;using UnityEngine;using UnityEngine.UIElements;using RWB;
+/// Memotret halaman Tentang dari halaman awal: "awalan|bab.tab,bab.tabu|setelan,setelan" → Screenshots/<awalan>00.png …; bab dan tab mulai dari 1, akhiran u = tekan tombol utama; setelan: teks 100–200, akhiran k = kontras, d = kurangi gerak.
+public static class LihatTentang{
+ public static string Potret(string a){var p=a.Split('|');Simpanan.Uji=true;Permainan.Ini.StartCoroutine(Jalan(p[0],p[1].Split(','),p[2].Split(',')));return "mulai";}
+ static IEnumerator Jalan(string nama,string[] L,string[] S){var P=Permainan.Ini;var u=P.ui;var s=P.setelan;int n=0;var akar=u.GetComponent<UIDocument>().rootVisualElement;foreach(var x in S){s.teks=int.Parse(new string(x.Where(char.IsDigit).ToArray()))/100f;s.kontras=x.Contains("k");s.kurangiGerak=x.Contains("d");u.Terapkan();bool baru=true;
+   foreach(var l in L){var q=l.TrimEnd('u').Split('.');int bab=int.Parse(q[0])-1;if(baru){u.MenuUtama();yield return new WaitForSecondsRealtime(.8f);u.BukaBab(bab);baru=false;}else Antarmuka.Tekan(akar.Query<Button>(className:"henti").ToList()[bab]);yield return new WaitForSecondsRealtime(1.1f);
+    if(q.Length>1){var T=akar.Q(className:"isibab").Children().Last(e=>e.enabledSelf);var B=T.Query<Button>().ToList().Where(b=>b.ClassListContains("kelopak")||b.parent.ClassListContains("tab")).ToList();foreach(var c in q[1])Antarmuka.Tekan(B[c-'1']);yield return new WaitForSecondsRealtime(.6f);if(l.EndsWith("u")){Antarmuka.Tekan(T.Q<Button>(className:"utama"));yield return new WaitForSecondsRealtime(4.5f);}}
+    yield return new WaitForSecondsRealtime(1.5f);ScreenCapture.CaptureScreenshot($"Screenshots/{nama}{n++:00}.png");yield return null;yield return null;}}
+  s.kontras=s.kurangiGerak=false;s.teks=1;u.Terapkan();System.IO.File.WriteAllText($"Screenshots/{nama}.selesai","ok");}}
