@@ -25,7 +25,12 @@ Titik Susun(Masuk i){Titik o;o.c=half4(KeLinear(i.c.rgb),i.c.a);
 #ifdef _SALIN
  Salin s=_DataSalin[_UrutSalin[_Awal+i.id]];float sn,cs;sincos(s.a,sn,cs);float3 q=i.p*s.s;o.p=float3(cs*q.x+sn*q.z,q.y,cs*q.z-sn*q.x)+s.p;
  float3 m=i.n/max(s.s,1e-3);o.n=SafeNormalize(float3(cs*m.x+sn*m.z,m.y,cs*m.z-sn*m.x));o.t=half3(1,0,0);
- o.c.rgb*=KeLinear(half3(s.w&255,(s.w>>8)&255,(s.w>>16)&255)/255.h)*2;float gy=q.y;
+
+#ifndef _TEKSTUR
+ if(i.uv.y>-.5) // nyala -1: bagian yang tidak ikut warna butir (ban, jok, lampu motor)
+#endif
+ o.c.rgb*=KeLinear(half3(s.w&255,(s.w>>8)&255,(s.w>>16)&255)/255.h)*2;
+ float gy=q.y;
  if(_Hadap>.5){ // pohon jauh: satu bidang yang menghadap kamera, juga dari atas; berputar di tengah tajuk. Pengali warna diukur dengan AgentScripts/Rincian.cs supaya sama terang dengan pohon dekat
   float t=s.s.y*.52;float3 z=_WorldSpaceCameraPos-s.p-float3(0,t,0);z=normalize(z+float3(1e-4,0,0));float3 x=normalize(float3(-z.z,0,z.x)),y=cross(z,x);y*=y.y<0?-1:1;
   o.p=s.p+float3(0,t,0)+x*q.x+y*(q.y-t);o.n=normalize(z*.55+x*i.p.x*.55+float3(0,.75,0));o.c.rgb*=lerp(.87,1.5,saturate(z.y*2.8));}

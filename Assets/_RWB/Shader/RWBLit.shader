@@ -55,7 +55,7 @@ half4 F(Antar i,bool depan:SV_IsFrontFace):SV_Target{
 #ifdef _TEKSTUR
  s.emission=s.albedo*_Nyala;
 #else
- s.metallic=saturate(i.uv.x);s.emission=s.albedo*i.uv.y;
+ s.metallic=saturate(i.uv.x);s.emission=s.albedo*max(0,i.uv.y);
 #endif
 #ifdef _KAIN
  half4 m=SAMPLE_TEXTURE2D(_Tenun,sampler_Tenun,i.uv.zw);m.xy=(m.xy*2-1)*_KuatTenun;N=Tegak(N,i.p,i.uv.zw,half3(m.xy,m.z*2-1));s.albedo*=lerp(1,.72+m.a*.56,saturate(_KuatTenun));
@@ -175,7 +175,7 @@ half4 F(Antar i):SV_Target{half4 g=Gambar(i.uv);
 #ifdef _TEKSTUR
  m.Emission=m.Albedo*_Nyala;
 #else
- m.Emission=m.Albedo*i.uv.y;
+ m.Emission=m.Albedo*max(0,i.uv.y);
 #endif
  return UnityMetaFragment(m);}
 ENDHLSL}

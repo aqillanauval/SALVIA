@@ -2,6 +2,7 @@
 blender -b --factory-startup -P olah_kampus.py -- <kampus mentah.rwb> <hasil.rwb>"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rwb import *
+from motor import kampus as ganti_motor
 KERJA = os.path.join(AKAR, 'Alat', 'blender', 'kerja')
 
 
@@ -53,7 +54,7 @@ def utama(mentah, hasil):
         if s['j'].startswith('p-'): F[:, 7:10] /= 1.36
         H.d['salin'].append({**s, 'o': H.tulis(F)})
     H.d['tabrak'] = [{**t, 'p': H.tulis(S.ambil(t['p'], t['nv'] * 3, 'f4')), 'i': H.tulis(S.ambil(t['i'], t['ni'], 'u4'))} for t in S.d['tabrak']]
-    H.d['lod'] = [{'j': k, 'r': v} for k, v in lod.items()]; H.simpan(hasil)
+    H.d['lod'] = [{'j': k, 'r': v} for k, v in lod.items()]; ganti_motor(H); H.simpan(hasil)
 
 
 utama(*sys.argv[sys.argv.index('--') + 1:][:2])

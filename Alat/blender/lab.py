@@ -2,6 +2,7 @@
 bl.sh lab.py intip <nama…> | ekspor [contoh]"""
 from perabot import *
 import sys
+from motor import buat as motor
 bersih(); M = siapkan(); langit(kuat=1.3, matahari=3.6, arah=(.45, .85, -.55)); R = Ruang('lab'); T = R.titik; D, H = M['dinding'], 3.7
 for n, w, k in (('ungu', '#6a4fa3', .5), ('ungumuda', '#b9a6dd', .6), ('toska', '#159087', .5), ('karet_ungu', '#7d68ad', .95), ('gabus', '#c99a63', .9), ('ubinpandu', '#f2c230', .7), ('hangat', '#ffd9a0', .6), ('bata', '#b9554c', .6)): M[n] = bahan(n, w, k)
 for n, w in (('kainungu', '#6f5aa5'), ('kainhijau', '#5f9a72')): M[n] = bahan(n, w, .92, gambar='d_kain', ulang=.5)
@@ -140,10 +141,7 @@ def maket(L):
     L('m_lubang'); R.prisma(tepi(.056, 1.7), 0, .003, M['besigelap']); R.prisma(tepi(.036, 2.3), .003, .005, M['hitam']); K((.03, .035, .006), (.014, .012, .008), 'abu', .002); K((-.045, -.02, .006), (.012, .010, .008), 'abu', .002)
     M['airmaket'] = bahan('airmaket', '#4f9fd0', .05); L('m_air'); R.prisma(tepi(.085, 1.3), 0, .004, M['airmaket']); R.prisma(tepi(.040, 2.1), .004, .0052, M['putih'])
     L('m_motor')
-    for i, m in enumerate(('merah', 'biru', 'hijau')):
-        x = (i - 1) * .036
-        for y in (-.026, .026): K((x, y, .013), (.008, .024, .024), 'hitam', .003)
-        K((x, 0, .028), (.012, .056, .014), m, .003); K((x, -.024, .044), (.022, .005, .005), 'besi', 0)
+    for i, p in enumerate(('bebek-jari', 'maxi-boks', 'klasik-angin')): motor(R, p, ((i - 1) * .036, 0, 0), D=2, padat=False, skala=.037)
     L('m_pot'); [(K((x, 0, .018), (.030, .030, .036), 'bata', .004), R.bola((x, 0, .050), .022, M['daun1'], 10, 7)) for x in (-.045, .045)]
     L('m_garis'); K((0, 0, .003), (.074, .074, .006), 'ubinpandu', .001); [K((0, y, .008), (.064, .008, .005), 'ubinpandu', .001) for y in (-.022, 0, .022)]
     L('m_titik'); K((0, 0, .003), (.074, .074, .006), 'ubinpandu', .001); [R.tiang((x, y, .006), .0065, .005, M['ubinpandu'], 8, b=.001) for x in (-.022, 0, .022) for y in (-.022, 0, .022)]
@@ -208,4 +206,5 @@ if __name__ == '__main__' and '--' in sys.argv:
     elif A[0] == 'benda':
         for i, n in enumerate(x for x in LEPAS if 'lab_m_' in x): o = R.objek(n); o.location = ((i % 7) * .30 - .9 + 60, i // 7 * .34, 0) if 'alas' not in n else (60, 1.6 + i * 1.6, 0)
         intip('l_benda', (60, -1.15, 1.15), (60, .55, .02), fov=60, lebar=1400, contoh=24)
+    elif A[0] == 'ganti': ganti(R, A[1:])
     else: ekspor(R, {'ruang': 2048}, lain=LEPAS, contoh=int(A[1]) if len(A) > 1 else 96)

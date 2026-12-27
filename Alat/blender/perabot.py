@@ -218,15 +218,3 @@ def papan_mading(R, M, c, rz=0, isi=('poster_lomba', 'poster_buddy', 'poster_rob
 def pilar(R, M, c, r, h, m='putih', kaki='granit', persegi=False):
     if persegi: R.kotak((c[0], c[1], c[2] + h / 2), (r * 2, r * 2, h), M[m], b=.02, padat=True, buang='-z,+z'); R.kotak((c[0], c[1], c[2] + .3), (r * 2 + .05, r * 2 + .05, .6), M[kaki], b=.01)
     else: R.tiang(c, r, h, M[m], 24, padat=True); R.tiang(c, r + .02, .5, M[kaki], 24)
-
-
-def motor(R, M, c, rz=0, w='merah', padat=True):
-    """Motor bebek/matik parkir."""
-    with R.dorong(c, rz):
-        for y in (-.62, .62):
-            R.pipa([(0, y + .235 * math.cos(a), .27 + .235 * math.sin(a)) for a in np.linspace(0, 2 * PI, 20, False)], .052, M['karet'], 8, True); R.tiang((-.03, y, .27), .15, .06, M['besi'], 14, ry=PI / 2)
-        R.bantal((0, .38, .55), (.30, .92, .30), M[w], e=.5); R.bantal((0, .34, .76), (.27, .78, .11), M['karet'], e=.45); R.bantal((0, -.02, .33), (.32, .48, .13), M['hitam'], e=.3); R.bantal((0, -.44, .70), (.36, .20, .62), M[w], rx=.35, e=.5); R.bantal((0, -.62, .56), (.13, .44, .10), M[w], e=.5)
-        R.pipa([(0, -.62, .27), (0, -.46, .85), (0, -.42, 1.0)], .028, M['besigelap'], 8); R.pipa([(-.34, -.30, 1.02), (-.18, -.40, 1.03), (.18, -.40, 1.03), (.34, -.30, 1.02)], .017, M['karet'], 8); R.bola((0, -.52, .94), (.11, .07, .08), M['putih'], 12, 6); R.bola((0, .87, .60), (.09, .03, .05), M['merah'], 10, 5)
-        for s in (-1, 1): R.pipa([(s * .22, -.40, 1.04), (s * .27, -.42, 1.20)], .006, M['besi'], 5); R.bola((s * .28, -.42, 1.23), (.06, .012, .04), M['hitam'], 8, 5)
-        R.pipa([(.17, .30, .25), (.17, .80, .33)], .042, M['besi'], 8); R.pipa([(-.10, .05, .25), (-.20, .0, .02)], .012, M['besi'], 6)
-        if padat: R.tabrak((0, 0, .55), (.62, 1.75, 1.1))

@@ -3,6 +3,7 @@ bl.sh tes.py <folder gambar> koridor|stasiun [contoh] . Letak hambatan pada gamb
 from perabot import *
 import sys
 from bpy_extras.object_utils import world_to_camera_view
+from motor import buat as motor
 A = sys.argv[sys.argv.index('--') + 1:]; bersih(); M = siapkan(); R = Ruang(A[1]); H = []
 
 
@@ -22,7 +23,7 @@ if A[1] == 'koridor':
     # ubin pemandu yang tertutup kardus
     for y in np.arange(-1.9, 15.8, .3): R.kotak((.35, y, .004), (.3, .28, .008), M['kuning'], b=0)
     dus(.40, 4.0, u=(.62, .5, .46)); dus(.30, 4.5, u=(.5, .42, .38), rz=.3); dus(.42, 4.05, .46, u=(.42, .36, .3), rz=.15); h('Kardus menutup ubin pemandu', (.38, 4.1, .45), .06)
-    motor(R, M, (-.72, 5.1, 0), PI / 2 + .22, 'merah', padat=False); h('Motor diparkir di jalur keluar', (-.72, 5.1, .55), .075)
+    motor(R, 'matik-harian', (-.72, 5.1, 0), PI / 2 + .22, padat=False); h('Motor diparkir di jalur keluar', (-.72, 5.1, .55), .075)
     R.kotak((0, 9.0, .085), (3.6, 2.2, .17), M['granit'], b=.01); [R.kotak((.35, y, .174), (.3, .28, .008), M['kuning'], b=0) for y in np.arange(8.1, 10, .3)]; R.kotak((0, 7.89, .16), (3.6, .03, .03), M['hitam'], b=0); h('Undakan tanpa ramp', (.95, 7.9, .1), .055)
     apar(R, M, (1.72, 2.0, .55)); loker(R, M, (1.45, 2.2, 0), 2, -PI / 2); h('APAR terhalang loker', (1.45, 2.2, .95), .075)
     gambar(R, M, 'jalur_evakuasi' if 'jalur_evakuasi' in CT else 'denah1', (1.72, 5.05, 2.62), .52, rz=-PI / 2); h('Poster evakuasi terlalu tinggi dan kecil', (1.7, 5.05, 2.62), .05)

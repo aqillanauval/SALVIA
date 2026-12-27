@@ -2,6 +2,7 @@
 bl.sh bencana.py intip | jadi"""
 from perabot import *
 import sys, random
+from motor import buat as motor
 bersih(); M = siapkan(); R = Ruang('bencana'); r = random.Random(11); BENDA = []
 for n, w, o in (('muka', '#ffb23c', dict(kasar=.34, nyala=.20)), ('mukaatas', '#ffe08a', dict(kasar=.34, nyala=.24)), ('tintaungu', '#2c143e', dict(kasar=.5)), ('krem2', '#fff0ce', dict(kasar=.55, nyala=.25)), ('gipsumpecah', '#ece8de', dict(kasar=.95)), ('beton', '#a29c93', dict(kasar=.95)), ('bata', '#b1603f', dict(kasar=.95)), ('kertas', '#fbf8ee', dict(kasar=.9, dua=True)), ('birujerigen', '#2b77b8', dict(kasar=.35)), ('kardus', '#c1935c', dict(kasar=.9)), ('karung', '#d9c7a0', dict(kasar=.95)), ('kayubasah', '#5d4632', dict(kasar=.6))):
     M[n] = bahan(n, w, **o)
@@ -125,8 +126,10 @@ def karungpasir():  # tanggul dua susun, 3 m sumbu x
 
 @benda
 def motorroboh():
-    s = len(R.B); motor(R, M, (0, 0, 0), 0, 'merah', padat=False)
-    for i in range(s, len(R.B)): P, *q = R.B[i]; P = P @ Rm(0, 0, 1.32).T + np.array((-.35, 0, .22), 'f4'); R.B[i] = (P, *q)
+    s = len(R.B); motor(R, 'matik-harian', padat=False)
+    for i in range(s, len(R.B)): P, *q = R.B[i]; R.B[i] = (P @ Rm(0, 0, 1.32).T + np.array((-.35, 0, 0), 'f4'), *q)
+    z = min(P[:, 2].min() for P, *_ in R.B[s:]) + .01; print('motorroboh turun', z)  # rebah tepat di tanah
+    for i in range(s, len(R.B)): P, *q = R.B[i]; R.B[i] = (P - np.array((0, 0, z), 'f4'), *q)
 
 
 for n, a, b in PAYUNG:  # payung terbuka; pegangan di (0,0,0), tudung 1 m di atasnya

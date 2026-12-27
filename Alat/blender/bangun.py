@@ -271,6 +271,13 @@ def ekspor(R, peta, lain=(), contoh=96, kuat=1.0, data=None):
     B.d['kotak'] = R.kotak_; B.d['tempat'] = R.tempat; B.d.update(data or {}); B.simpan(os.path.join(MODEL, R.nama + '.rwb')); simpan_blend(R.nama)
 
 
+def ganti(R, lapis):
+    """Ganti beberapa lapis tanpa peta cahaya di berkas yang sudah ada, tanpa memanggang ulang cahayanya."""
+    j = os.path.join(MODEL, R.nama + '.rwb'); B = Berkas.baca(j)
+    for l in lapis: assert any(x['nama'] == l for x in B.d['jala']), l; c = R.pusat.get(l, (0, 0, 0)); B.dari_objek(l, [R.objek(l)], geser=c, letak=[float(c[k]) for k in (0, 2, 1)])
+    B.simpan(j)
+
+
 def simpan_blend(nama):
     j = os.path.join(AKAR, 'SumberBlender'); os.makedirs(j, exist_ok=True); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(j, nama + '.blend'), compress=True)
 

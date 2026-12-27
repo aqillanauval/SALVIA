@@ -2,6 +2,7 @@
 bl.sh gedung_f.py intip <nama…> | matang"""
 from perabot import *
 import sys
+from motor import buat as motor
 bersih(); M = siapkan(); langit(); R = Ruang('gedung_f'); T = R.titik
 Z2, Z3, Z4, PL = 4.15, 7.55, 10.95, 14.10
 D, G, P = M['dinding'], M['granit'], M['plafon']
@@ -211,8 +212,8 @@ def tangga_darurat(cx, barat):
 def lepas():
     """Benda yang bisa dipindah: loker di Tangga Timur, motor di ram, kursi evakuasi."""
     R.lapis = 'loker_halang'; R.pusat['loker_halang'] = (16.4, 12.1, Z4); n = len(R.kotak_); loker(R, M, (16.0, 12.2, Z4), 6, .35); del R.kotak_[n:]
-    for i, (x, y, r, w) in enumerate(((-20.9, 9.2, .3, 'merah'), (-22.6, 10.1, -.2, 'biru'), (-24.2, 9.3, .15, 'hitam'))):
-        l = f'motor_{i}'; R.lapis = l; h = -max(0, -20.6 - x) / 12; R.pusat[l] = (x, y, h); motor(R, M, (x, y, h), PI / 2 + r, w, padat=False)
+    for i, (x, y, r, w) in enumerate(((-20.9, 9.2, .3, 'maxi-grafiti'), (-22.6, 10.1, -.2, 'bebek-striping'), (-24.2, 9.3, .15, 'kecil-merahmuda'))):
+        l = f'motor_{i}'; R.lapis = l; h = -max(0, -20.6 - x) / 12; R.pusat[l] = (x, y, h); motor(R, w, (x, y, h), PI / 2 + r, padat=False)
     R.lapis = 'kursi_evakuasi'; R.pusat['kursi_evakuasi'] = c = (9.6, 11.05, Z4)
     with R.dorong(c):
         R.bantal((0, 0, .50), (.44, .42, .06), M['kainjingga']); R.bantal((0, .20, .84), (.42, .05, .62), M['kainjingga'], rx=-.18)
@@ -232,4 +233,5 @@ if __name__ == '__main__' and '--' in sys.argv:
     elif A[0] == 'intip':
         for l in ('lobi', 'l4', 'tangga', 'loker_halang', 'motor_0', 'motor_1', 'motor_2', 'kursi_evakuasi'): o = R.objek(l); print(l, sum(len(p.vertices) - 2 for p in o.data.polygons), 'segitiga', flush=True)
         for n in A[1:]: intip(n, *SUDUT[n], fov=74, lebar=800, contoh=14)
+    elif A[0] == 'ganti': ganti(R, A[1:])
     else: ekspor(R, {'lobi': 3072, 'l4': 2048, 'tangga': 1024}, ('loker_halang', 'motor_0', 'motor_1', 'motor_2', 'kursi_evakuasi'), contoh=int(A[1]) if len(A) > 1 else 96)

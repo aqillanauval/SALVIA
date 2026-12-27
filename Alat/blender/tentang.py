@@ -1,6 +1,7 @@
 """Benda di pulau melayang pada halaman Tentang: salvia, tiga maket hambatan, empat prinsip, dan empat SDG. Tiap lapis berpusat di (0,0,0), depannya menghadap -y.
 bl.sh tentang.py intip [nama…] | jadi"""
 from pulau import *
+from motor import buat as motor
 R = Pulau(3); R.nama = 'tentang'; BENDA = []
 for n, w, o in (('kelopak', '#8b5cf0', dict(kasar=.5, nyala=.10)), ('kelopakt', '#5b34b4', dict(kasar=.55)), ('kelopakm', '#d9c2ff', dict(kasar=.5, nyala=.12)), ('putihm', '#fffaf0', dict(kasar=.6)), ('kacalayar', '#1d1230', dict(kasar=.3)), ('hijaut', '#13825f', dict(kasar=.55)), ('airm', '#4fa9d6', dict(kasar=.2)), ('kabut', '#f4ecfa', dict(kasar=.9))): M[n] = bahan(n, w, **o)
 
@@ -95,13 +96,8 @@ def tp_maket2():  # jalur menuju pintu keluar
     R.pohon(-.75, .82, .5); R.semak(.25, .85, .16); R.semak(.7, .8, .13, 'daun1')
 
 
-def motorkecil():
-    for x in (-.24, .24): R.pipa([(x + .085 * math.cos(a), 0, .095 + .085 * math.sin(a)) for a in np.linspace(0, PI2, 16, False)], .024, M['ungut'], 6, True)
-    R.bantal((.10, 0, .23), (.36, .13, .13), M['merahp'], e=.5); R.bantal((.12, 0, .305), (.30, .11, .05), M['ungut'], e=.5); R.bantal((-.18, 0, .25), (.10, .15, .24), M['merahp'], rx=0, e=.5); R.pipa([(-.24, 0, .1), (-.18, 0, .38)], .014, M['besi'], 6); R.pipa([(-.17, -.12, .39), (-.18, 0, .385), (-.17, .12, .39)], .011, M['ungut'], 6)
-
-
 @benda
-def tp_motor(): motorkecil()
+def tp_motor(): motor(R, 'kecil-ungu', rz=-PI / 2, D=1, padat=False, skala=.38)
 
 
 @benda

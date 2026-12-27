@@ -7,6 +7,9 @@ Bentuk asal kampus dan tokoh dari three.js, lalu diolah Blender.
 ## Letak barang
 - `Alat/blender/*.py`: pembuat model. Jalankan `bash Alat/blender/bl.sh <skrip.py> ekspor`; hasilnya langsung ke `Assets/_RWB/Model` (cahaya di `Model/cahaya`). Satu proses Blender saja sekaligus.
   gedung_f.py, samantha.py, rumah.py, lab.py (ruang dalam), luar_f.py dan luar_s.py (kulit luar untuk adegan ruang dalam, `jadi` untuk mengekspor), olah_kampus.py, olah_tokoh.py, benda.py, tes.py (gambar tes), suara.py (python biasa di dalam Blender).
+- Motor: semuanya dari `Alat/blender/motor.py` (lima bentuk, 14 paket di `PAKET`, tiga rincian; tanpa nama dan logo merek). Pasang di skrip lain dengan `buat(R, paket, letak, putar)`. Setelah mengubahnya: ekspor ulang `benda.py`, `bencana.py`, `tentang.py`; `gedung_f.py ganti motor_0 motor_1 motor_2` dan `lab.py ganti lab_m_motor` (tanpa memanggang ulang cahaya).
+  Parkiran kampus (3.741 motor): `olah_kampus.py` memanggil `motor.kampus`, yang membagi motor lama ke jenis `motor-<paket>` menurut perbandingan `RAMAI` dan warna `CAT`. Warna butir hanya mengenai cat; bahan lain ditandai nyala -1 (`Susun` di `RWBInti.hlsl`).
+  Memeriksa: `motor.py samping|dekat|intip|rinci …` (potret ke `kerja/`), `motor.py balik 0` (muka terbalik tampil merah), dan `AgentScripts/Motor.cs` (di dalam game).
 - `Alat/pengekspor`: pengekspor three.js untuk bentuk asal kampus dan tokoh. Tidak perlu dijalankan lagi kecuali bentuk asalnya berubah.
 - `Assets/_RWB/Editor/ImporRWB.cs`: pengimpor `.rwb`. Naikkan nomor versinya bila format atau isinya berubah.
 - `Assets/_RWB/Kode/Aturan`: aturan misi, C# murni, diuji `Assets/_RWB/Tes`. Angkanya mengikuti tabel GDD.

@@ -2,6 +2,8 @@
 bl.sh benda.py intip | jadi"""
 from perabot import *
 import sys, random
+from motor import buat as motor
+PARKIR = ('matik-harian', 'matik-ring17', 'maxi-grafiti', 'kecil-ungu', 'klasik-putih', 'bebek-jari', 'maxi-harian', 'kecil-merahmuda', 'klasik-ban-putih', 'bebek-striping')
 bersih(); M = siapkan(); R = Ruang('benda'); r = random.Random(4); BENDA = []
 
 
@@ -45,13 +47,13 @@ def tanggapintas():  # teras 60 cm: 4 anak tangga naik lalu turun, berpegangan; 
 
 @benda
 def motorsempit():  # barisan motor yang menyisakan 80 cm
-    for i in range(6): motor(R, M, (.95 + r.random() * .12, -3.1 + i * 1.2, 0), PI / 2 + .12 * (r.random() - .5), ('merah', 'biru', 'hitam', 'putih', 'jingga', 'abu')[i], False)
-    for i in range(4): motor(R, M, (-.98 - r.random() * .1, -1.9 + i * 1.25, 0), -PI / 2 + .12 * (r.random() - .5), ('hitam', 'teal', 'merah', 'biru')[i], False)
+    for i in range(6): motor(R, PARKIR[i], (1.36 + r.random() * .08, -3.1 + i * 1.2, 0), PI / 2 + .12 * (r.random() - .5), padat=False)
+    for i in range(4): motor(R, PARKIR[i + 6], (-1.38 - r.random() * .08, -1.9 + i * 1.25, 0), -PI / 2 + .12 * (r.random() - .5), padat=False)
 
 
 @benda
 def motorrapi():
-    for i in range(10): motor(R, M, (2.4, -5 + i * .95, 0), PI / 2 + .04 * (r.random() - .5), ('merah', 'biru', 'hitam', 'putih', 'jingga', 'abu')[i % 6], False)
+    for i in range(10): motor(R, PARKIR[i], (2.4, -5 + i * .95, 0), PI / 2 + .04 * (r.random() - .5), padat=False)
     R.kotak((1.25, 0, .004), (.10, 10, .008), M['putih'], b=0)
 
 
