@@ -1,0 +1,32 @@
+{
+  "name": "salvia-situs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "model": "node alat/model.mjs",
+    "tes": "node --test"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "vanta": "^0.5.24"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "vite": "^8.4.6"
+  }
+}

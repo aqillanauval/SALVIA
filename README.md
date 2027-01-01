@@ -56,6 +56,7 @@ Gamepad juga bisa dipakai.
 | `Assets/_RWB/Resources/naskah` | Semua percakapan |
 | `Alat/blender` | Skrip Blender pembuat gedung, tokoh, dan suara |
 | `SumberBlender` | Berkas Blender |
+| `Situs` | Situs edar permainan. Jalankan `npm install` lalu `npm run dev` di dalamnya |
 | `Docs/CATATAN.md` | Catatan pengembangan |
 
 ## Batasan
